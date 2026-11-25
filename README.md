@@ -5,7 +5,7 @@ France / Paris voxel open-world game — Eiffel Tower, Seine, Louvre, Notre-Dame
 ## Play
 
 - Open `index.html` in a browser, or
-- Play online: <!-- Vercel deployment link — parent to fill -->
+- Play online: https://voxelcraft-chi.vercel.app
 
 ## Notes
 
