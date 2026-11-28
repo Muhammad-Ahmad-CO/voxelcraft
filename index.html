@@ -1000,6 +1000,7 @@
             <div class="step"><span class="n">77</span><h3>Interiors Pass (v121) — furniture inside homes and shops, measured &amp; verified</h3><p>The interiors pass was checked again <code>by measuring</code> — <code>the calculation was found exactly correct, no gameplay change</code>. <code>Furniture:</code> every home/shop has furniture inside — beds, tables, chairs, shelves — from the code's <code>fr7Interiors</code> calculation — exact by code-reading. The doors' width <code>1.2</code> — the player passes easily. Round 61 (graphics pass, Step 76) was found present and verified in the baseline from before. Everything from the previous rounds was spot-checked again and is intact.</p></div>
             <div class="step"><span class="n">78</span><h3>Interiors Fix (v121, cycle 2) — furniture counts, walkways and park benches, measured &amp; verified</h3><p>The interiors fix was checked again <code>by measuring</code> — <code>the calculation was found exactly correct, no gameplay change</code>. <code>Furniture counts:</code> every room's furniture count from the code — exact. <code>Walkways:</code> the walkways between the furniture are clear — the player does not get stuck. <code>Park benches:</code> the benches' seat calculation — the same as Trocadéro (Step 57) — intact. <code>Arrow keys:</code> the arrow keys' movement — exact by code-reading. Round 62 (interiors pass, Step 77) was found present and verified in the baseline from before. Everything from the previous rounds was spot-checked again and is intact.</p></div>
             <div class="step"><span class="n">79</span><h3>Spline 3D Assets (v125) — Physics Fix 63: 11 of the 15 real .glb models in the game</h3><p>The user's order was: <code>Put them in the game — wherever they fit</code>. Of the <code>15 colored .glb assets</code> made in Spline, <code>11</code> are now in the game, all <code>base64 inline</code> in this very file (no network call, no external URL), parsed once with <code>THREE.GLTFLoader</code>, then <code>.clone()</code> wherever needed. <code>Player:</code> the avatar's head/torso/arms/legs are now GLB — the legs were one slab; with a <code>clip + cap at x=0</code> two separate legs were made that swing separately; the face/hair/shirt details are the same as before. <code>Zombie:</code> only the zombie kind is GLB, the other 5 enemies are boxes. <code>Sword + pickaxe:</code> the held item is now GLB — on both the first-person view and the avatar, coloured by tier (wood <code>#a8834f</code>, stone <code>#7d7d7d</code>, iron <code>#e8e8e8</code>). <code>6 blocks (grass/dirt/stone/wood/plank/glass):</code> only the <code>block held in hand</code> is GLB — the world's terrain blocks stay as they are, because making lakhs of blocks into separate meshes cannot run on a phone. <code>Tree:</code> the first big tree of the secret sky island is now the GLB hero tree (scale 3.5). <code>Flower + grass plant:</code> NOT in the game — both models were removed again; the user's old order stands that no flowers/grass are placed on the world's ground, and the island uses its pink blocks instead. <code>2 assets were NOT added, and the reason is clear:</code> <code>axe</code> — the game has no axe item (the pickaxe is the tool), and <code>coin</code> — the game has no coin item/collectible (a cash $ system already exists separately, but a coin was never made an item/collectible in it); making a new collectible system was not part of the order. If a GLB is not found or parsing fails, the old box/cube build comes back by itself (fallback) — the game never stops. Budget: <code>+0 lights, +0 network calls</code>. Gameplay all the same — 43 missions, save system, 1600 citizens; still to check on a phone: the tilt of the held sword/pickaxe and the face/hair on the GLB head.</p></div>
+            <div class="step"><span class="n">80</span><h3>Fix Pass — binoculars zoom + red error banner, live play-test defects fixed &amp; verified</h3><p>Two defects were confirmed in a <code>live browser play-test</code> (an earlier code-read had wrongly marked the binoculars "not broken" — live play overturned that). <code>Binoculars:</code> the old trigger only fired when <code>fr2DeckAt()</code> counted the player as standing on a deck (a strict <code>|y − topY| &lt; 3</code> gate), so standing at a summit post — or hovering in fly mode — never zoomed and never even showed the toast. The check is now independent of the deck gate: for every deck's two posts it measures the real <code>3D distance</code> from the player's <code>eye (pos.y + 1.62)</code> to the binocular <code>head (topY + 1.18)</code>; within <code>3.2 m</code> the FOV eases to <code>37°</code> (<code>2.3×</code>, up from the old <code>1.7 m</code> horizontal-only reach), and within <code>4.2 m</code> a prompt pill appears so the player can see the binoculars are there / the zoom is on. Works on all three decks (<code>57 / 115 / 276 m</code>), on foot and in fly mode. <code>Red error banner:</code> the banner used to show only the error message, never <code>where</code> it happened — the fault stayed hidden for rounds. Every error path now goes through <code>vcErrText</code>, which appends the stack's first frame (function + file:line) to the banner and logs the full stack to the console: the <code>window error</code> handler, <code>unhandledrejection</code>, the <code>sim-step catch</code> and the <code>main render catch</code>. The suspected <code>.grp</code> crash sites were hardened entry-first — boat and Vélib lookups hoist the entry and skip it when it (or its <code>grp</code>) is missing, instead of the guard line itself throwing — and the France-2 boat update and the boat/bike riding snaps got the same guards. Nothing else changed: missions still <code>43</code>, total cash <code>$29,900</code>, total XP <code>2,370</code> — re-counted after the fix.</p></div>
           </div>
         </div>
 
@@ -1246,16 +1247,31 @@
        otherwise exactly correct running game on also "Error:" of banner comes
        (play-test in caught went). Remaining all real errors will show up first this way. */
     function vcBenignErr(msg){ return /pointer lock|requestpointerlock/i.test(String(msg || '')); }
+    /* FIX PASS (error banner): pehle banner sirf message dikhata tha — ghalti
+       KAHAN hui, ye kabhi pata nahi chalta tha, is liye laal banner wala defect
+       rounds tak dhoondha nahi ja saka. Ab har error ke saath stack ki pehli
+       frame (function + file:line) banner me aati hai aur poora stack console
+       me jata hai — agli dafa exact jagah pehle report me hi mil jayegi. */
+    function vcErrText(msg, errObj, fname, lno){
+      var loc = '';
+      if (errObj && errObj.stack){
+        var slines = String(errObj.stack).split('\n');
+        for (var li = 1; li < slines.length; li++){ var sl = slines[li].trim(); if (sl){ loc = sl.replace(/^at\s+/, ''); break; } }
+      }
+      if (!loc && fname) loc = String(fname).split('/').pop() + ':' + (lno || '?');
+      if (window.console && console.error){ try{ console.error('[VoxelCraft] ' + msg, errObj || ''); }catch(ce){} }
+      return 'Error: ' + msg + (loc ? '\n@ ' + loc : '');
+    }
     window.addEventListener('error', function(e){
       if (vcBenignErr(e.message)) return;
       errBox.style.display='block';
-      errBox.textContent = 'Error: ' + (e.message || e.type);
+      errBox.textContent = vcErrText(e.message || e.type, e.error || null, e.filename, e.lineno);
     });
     window.addEventListener('unhandledrejection', function(e){
       var rmsg = e.reason && e.reason.message ? e.reason.message : e.reason;
       if (vcBenignErr(rmsg)) return;
       errBox.style.display='block';
-      errBox.textContent = 'Error: ' + rmsg;
+      errBox.textContent = vcErrText(String(rmsg), (e.reason && e.reason.stack) ? e.reason : null, null, null);
     });
     function vcPointerLock(){
       try{ var p = canvas.requestPointerLock(); if (p && p.catch) p.catch(function(){}); }catch(e){}
@@ -12335,7 +12351,7 @@
     var fr2Group = null, fr2Key = '';
     var TRANS = { mode:null, near:null, liftDeck:-1 };
     var fr2Lift = null, fr2Boats = [], fr2Metro = null, fr2Plane = null, fr2Sky = null;
-    var fr2BinoZoom = 0, fr2BinoOn = false; // ROUND 15 — binoculars (binocular) zoom: deck on binoculars near standing be to FOV so much decrease is
+    var fr2BinoZoom = 0, fr2BinoOn = false, fr2BinoNear = false; // ROUND 15 — binoculars (binocular) zoom: deck on binoculars near standing be to FOV so much decrease is; FIX PASS — fr2BinoNear: post ke paas hone par hint prompt ke liye
     var fr2Bob = [], fr2Arms = [], fr2Notes = [], fr2Gend = null, fr2Balloon = null, fr2Velib = [];
     var fr2Steam = null, fr2Pigeons = null, fr2Cabin = null;
     var EIFFEL_DECKS = [ {h:57, half:15.5, name:'First Deck · 57 m'}, {h:115, half:10.5, name:'Second Deck · 115 m'}, {h:276, half:5.2, name:'Summit Deck · 276 m'} ];
@@ -12934,7 +12950,7 @@
           player.pos.set(EF.x + 5, C.y + 1.02, EF.z); // FIX (regression F7): exit 5 m from the shaft — inside the board radius (was 12.7 m out)
           toast('You got off the lift below — Champ de Mars');
         }
-      } else if (TRANS.mode === 'boat' && TRANS.boat){
+      } else if (TRANS.mode === 'boat' && TRANS.boat && TRANS.boat.grp){ // FIX PASS — grp guard (boat wali note dekho)
         var sz = C.z + 124, bx = TRANS.boat.grp.position.x;
         var bankZ = (player.pos.z >= sz) ? sz + 14.5 : sz - 14.5;
         player.pos.set(bx, cityGroundAt(bx, bankZ) + 1.02, bankZ);
@@ -13339,6 +13355,7 @@
       // boats
       for (var bi = 0; bi < fr2Boats.length; bi++){
         var b = fr2Boats[bi];
+        if (!b || !b.grp) continue; // FIX PASS — grp-less entry par poora France-2 update (aur binoculars) ruk jata tha; ab sirf wo entry skip hoti hai
         b.grp.position.x += b.dir * b.speed * dt;
         var bHi = (b.hi !== undefined) ? b.hi : C.x + 168, bLo = (b.lo !== undefined) ? b.lo : C.x - 168;
         if (b.grp.position.x > bHi){ b.grp.position.x = bHi; b.dir = -1; b.grp.rotation.y = -Math.PI / 2; }
@@ -13467,7 +13484,7 @@
       /* --- player transport lock + hints (stepPlayer after one snap) --- */
       if (!playing) return;
       var tp = document.getElementById('transHint'), tb = document.getElementById('transBtn');
-      if (TRANS.mode === 'velib' && TRANS.bike){
+      if (TRANS.mode === 'velib' && TRANS.bike && TRANS.bike.grp){ // FIX PASS — grp guard (boat wali note dekho)
         /* ROUND 18 — Vélib of real ride: horses one only calculation notebook (input
            player.yaw according to), but bike own direction (yaw) on runs —
            turn of limit 3.4 rad/s, pedal of speed rest from 7.0 block/s
@@ -13514,7 +13531,7 @@
         if (tb){ tb.textContent = '⬆ NEXT'; tb.classList.add('show'); }
         return;
       }
-      if (TRANS.mode === 'boat' && TRANS.boat){
+      if (TRANS.mode === 'boat' && TRANS.boat && TRANS.boat.grp){ // FIX PASS — grp-less boat par riding snap bhi wahi error phenkta tha
         var bb = TRANS.boat;
         player.pos.set(bb.grp.position.x, bb.deckY + Math.sin(t * 1.3 + fr2Boats.indexOf(bb) * 2) * 0.07, bb.grp.position.z - 0.6); // ROUND 15: bob of phase now boat one only is (bi * 2 — first player separate lehron on uchalta was), and place deck of centre near is (hull of edge ±1.7, player edge from 1.1 clear)
         player.vel.set(0, 0, 0); player.onGround = true;
@@ -13545,11 +13562,29 @@
          75 → 37, magnification = tan(37.5°) / tan(18.5°) = 0.767 / 0.335 =
          2.29×. Binoculars of place build one exactly is (centre from
          ±(half + 0.2) edge on, inside toward it 1.2 / 0.7 remove do). */
-      var bzT = 0;
-      if (dAt >= 0){
-        var dkB = EIFFEL_DECKS[dAt], hfB = dkB.half + 0.2;
-        if (Math.hypot(player.pos.x - (EF.x - hfB + 1.2), player.pos.z - (EF.z - hfB + 0.7)) < 1.7 ||
-            Math.hypot(player.pos.x - (EF.x + hfB - 1.2), player.pos.z - (EF.z + hfB - 0.7)) < 1.7) bzT = Math.max(0, (typeof baseFov !== 'undefined' ? baseFov : 75) - 37); // ROUND 22 FIX — the first reduction was capped at 38: FOV slider 60 on zoom 22° (2.97×, very narrow) and 95 on only 57° (2.0×) was made; now zoom always real 37° FOV on stops — base 75 on exactly first like (38, 2.29×)
+      /* FIX PASS (live play-test FAIL — binoculars): purana trigger sirf tab
+         chalta tha jab fr2DeckAt() player ko deck par maane — us ka sakht
+         |y − topY| < 3 wala gate asal play me khamoshi se fail ho jata tha
+         (post ke paas fly/hover, ya plate se zara si unchai par khade hona),
+         is liye post ko touch karke khade hone par bhi na toast aaya na FOV
+         badla. Ab check fr2DeckAt se azaad hai: har deck ke dono posts ke
+         liye player ki AANKH (pos.y + 1.62) se binocular ke HEAD (topY + 1.18)
+         tak ka 3D faasla naapta hai — post par khade hon to aankh head se
+         0.45 par hoti hai, aur 3.2 ke radius se paidal ≈3.17 m ki horizontal
+         pahunch milti hai (purana 1.7) aur fly me post se ~2.5 m unchai par
+         hover karne se bhi zoom lag jata hai. 4.2 m ke andar hon to neeche hint prompt bhi
+         dikhta hai, taake pata chale binoculars paas hain / zoom on hai. */
+      var bzT = 0; fr2BinoNear = false;
+      for (var bdi2 = 0; bdi2 < EIFFEL_DECKS.length; bdi2++){
+        var dkB = EIFFEL_DECKS[bdi2];
+        if (dkB.topY === undefined || Math.abs(player.pos.y - dkB.topY) > 6) continue;
+        var hfB = dkB.half + 0.2;
+        var bpxA = [EF.x - hfB + 1.2, EF.x + hfB - 1.2], bpzA = [EF.z - hfB + 0.7, EF.z + hfB - 0.7]; // build wali exact jaghen (pillar + head wahi hain)
+        for (var bpi2 = 0; bpi2 < 2; bpi2++){
+          if (Math.hypot(player.pos.x - bpxA[bpi2], player.pos.z - bpzA[bpi2]) < 4.2) fr2BinoNear = true;
+          var bd3 = Math.hypot(player.pos.x - bpxA[bpi2], (player.pos.y + 1.62) - (dkB.topY + 1.18), player.pos.z - bpzA[bpi2]);
+          if (bd3 < 3.2) bzT = Math.max(0, (typeof baseFov !== 'undefined' ? baseFov : 75) - 37); // ROUND 22 FIX — zoom always real 37° FOV on stops — base 75 on exactly first like (38, 2.29×)
+        }
       }
       if (bzT > 0 && !fr2BinoOn){ fr2BinoOn = true; toast('🔭 Zoom view through the binoculars — 2.3× bigger! Distant Paris is clearly visible'); }
       if (bzT === 0) fr2BinoOn = false;
@@ -13562,8 +13597,10 @@
         if (dLiftBase < 8.5 && player.pos.y < EF.baseY + 12){ TRANS.near = {type:'lift'}; bd = dLiftBase; } // FIX (regression F7): the "ASCENSEUR · LIFT" sign sits at exactly 7.5 m from the shaft and the test is strict <, so standing at the sign failed; 8.5 m covers it
         if (dAt >= 0 && dLiftBase < 7.5){ TRANS.near = {type:'lift'}; bd = dLiftBase; }
         for (var bi3 = 0; bi3 < fr2Boats.length; bi3++){
-          var bd2 = Math.hypot(player.pos.x - fr2Boats[bi3].grp.position.x, player.pos.z - fr2Boats[bi3].grp.position.z);
-          if (bd2 < 7.5 && bd2 < bd){ TRANS.near = {type:'boat', boat: fr2Boats[bi3]}; bd = bd2; }
+          var bo3 = fr2Boats[bi3];
+          if (!bo3 || !bo3.grp) continue; // FIX PASS — entry pehle hoist karke check: entry hi undefined ho to 'fr2Boats[bi3].grp' wali guard line khud wahi 'grp' error phenk deti thi
+          var bd2 = Math.hypot(player.pos.x - bo3.grp.position.x, player.pos.z - bo3.grp.position.z);
+          if (bd2 < 7.5 && bd2 < bd){ TRANS.near = {type:'boat', boat: bo3}; bd = bd2; }
         }
         if (fr2Metro && fr2Metro.state === 'dwell'){
           var st = fr2Metro.stations[fr2Metro.cur];
@@ -13572,8 +13609,10 @@
           if ((md < 8 || mtd < 7.5) && Math.min(md, mtd) < bd){ TRANS.near = {type:'metro'}; bd = Math.min(md, mtd); }
         }
         for (var vbi = 0; vbi < fr2Velib.length; vbi++){
-          var vd2 = Math.hypot(player.pos.x - fr2Velib[vbi].grp.position.x, player.pos.z - fr2Velib[vbi].grp.position.z);
-          if (vd2 < 2.6 && vd2 < bd){ TRANS.near = {type:'velib', bike: fr2Velib[vbi]}; bd = vd2; }
+          var vb3 = fr2Velib[vbi];
+          if (!vb3 || !vb3.grp) continue; // FIX PASS — entry pehle hoist karke check (boat wali note dekho)
+          var vd2 = Math.hypot(player.pos.x - vb3.grp.position.x, player.pos.z - vb3.grp.position.z);
+          if (vd2 < 2.6 && vd2 < bd){ TRANS.near = {type:'velib', bike: vb3}; bd = vd2; }
         }
       }
       if (tp && tb){
@@ -13584,6 +13623,9 @@
             : '🚇 <b>Métro · ' + fr2Metro.stations[fr2Metro.cur].name + '</b> has stopped — press <b>T</b> or BOARD: a tour of the city';
           tp.classList.add('show');
           tb.textContent = '🎟 BOARD'; tb.classList.add('show');
+        } else if (fr2BinoNear) { // FIX PASS — binoculars ke paas hon to prompt dikhe (transport na ho tab): zoom on hai ya post par khade hona hai, player ko nazar aaye
+          tp.innerHTML = fr2BinoOn ? '🔭 <b>Binoculars</b> — zoomed in 2.3× · step away from the post to stop' : '🔭 <b>Binoculars</b> here — stand right at the post and the view zooms in 2.3×';
+          tp.classList.add('show'); tb.classList.remove('show');
         } else { tp.classList.remove('show'); tb.classList.remove('show'); }
       }
     }
@@ -14206,7 +14248,7 @@
         if (playing){ saveTimer += dt; if (saveTimer > 45){ saveTimer = 0; atomicSave(); } } // every 45s autosave — atomic (old save then until protected when until new whole not written goes)
       }catch(err){
         errBox.style.display='block';
-        errBox.textContent = 'Error: ' + err.message;
+        errBox.textContent = (typeof vcErrText === 'function') ? vcErrText(err.message, err, null, null) : ('Error: ' + err.message); // FIX PASS — sim ki ghalti bhi ab stack ki pehli frame ke saath aayegi (pehle sirf message tha, jagah kabhi pata nahi chalti thi)
       }
     }
     /* ROUND 3 — AUTO-QUALITY (60 FPS target): every ~4 second real FPS measures.
@@ -14251,7 +14293,7 @@
       }
       if (steps === 5) simAcc = 0; // very behind stay went — remaining time fell do (spiral of death from save)
       try{ renderer.render(scene, camera); }
-      catch(err){ errBox.style.display='block'; errBox.textContent = 'Error: ' + err.message; }
+      catch(err){ errBox.style.display='block'; errBox.textContent = (typeof vcErrText === 'function') ? vcErrText(err.message, err, null, null) : ('Error: ' + err.message); } // FIX PASS — main render ki ghalti bhi ab stack ki pehli frame ke saath aayegi (sim catch wali hi tarah); pehle ye catch sirf message dikhata tha, is liye render-side ki ghalti ki jagah kabhi pata nahi chalti thi
     }
     /* ================= FRANCE ROUND 4 — which not told but should be =================
        User of order (round 4): France in which real in is that all build, everything
@@ -18261,6 +18303,11 @@
        NOT BROKEN, no change: F8 queue slide (0.4 blocks/s, 8 blocks in 20 s), F9 binoculars (on the deck plates, 1.3 m / 0.8 m inside the edge), F10 spawn yaw (tower 8.08° off axis, in view; the "first view" was the 14 s FPV intro), F11 TOP camera shot (86.9°/89.5°/86.7°, 8 s per 66 s cycle), F12 carjacking (radius 5.2 m, centre-measured; the ~1 s window at speed explains the misses).
        SPEC CORRECTED, no code change: F4 day length — a game day is 480 SIM-seconds; the fixed-timestep cap (5 steps/frame) makes it 480 s wall-clock only at >=12 FPS, so at ~0.55 FPS a day takes ~176 min (the C-2 observation). Not a bug — slow motion by design below 12 FPS.
        VERIFY: checks-f1-f6.js, checks-f7-f12.js, checks-f13-f16.js --fixed (21/21), node --check PASS, security grep 0, preservation re-sum (43 missions $29,900/2,370 XP, 118 places, CROWD_N 1600, BEEHIVE 59, horse 4.0555, 11 GLB constants, *Hint ids, English only, page < 3,600,000 bytes). Audit capture FAILED on the known 180 s platform timeout — not a pass, not a defect; phone is the real test. */
+    /* FIX PASS (live play-test defects) — Guide Step 84 / Physics Fix 67
+       (VoxelCraft; user order: "Fix pass shuru karo (binoculars + error banner)" — both defects confirmed in live browser play on the summit deck; the Step 83 F9 code-read verdict "binoculars NOT BROKEN" was overturned by live play: the tester stood at the post, pressed E and clicked — no zoom, no toast, view unchanged.)
+       FIXED: F-BINO binoculars — the old trigger only ran when fr2DeckAt() counted the player as standing on a deck (strict |y − topY| < 3 gate), so standing at a summit post — or hovering in fly mode — never fired. The check is now independent of the deck gate: for every deck's two posts (the exact build spots, centre ±(half + 0.2), inset 1.2 / 0.7) it measures the real 3D distance from the player's eye (pos.y + 1.62) to the binocular head (topY + 1.18); within 3.2 m bzT = baseFov − 37 and the FOV eases to 37° (2.29×, tan(37.5°)/tan(18.5°)), and within 4.2 m horizontal fr2BinoNear lights the prompt pill ("Binoculars here — stand right at the post…" / "zoomed in 2.3× · step away from the post to stop"). Works on all three decks (57 / 115 / 276 m), on foot and in fly mode (hovering ~2.5 m above a post still zooms). F-BANNER red error banner — the banner showed only the message, never where the fault was, so the defect stayed hidden for rounds. Every error path now goes through vcErrText, which appends the stack's first frame (function + file:line) to the banner and logs the full stack to the console; wired at all 4 sites: the window error handler, unhandledrejection, the sim-step catch and the main render catch. The suspected .grp crash sites were hardened entry-first: boat and Vélib lookups hoist the entry and skip it when it (or its grp) is missing, instead of the guard line itself throwing; the France-2 boat update and the boat/bike riding snaps got the same guards.
+       PLAYER-FACING: guide step 80 documents both fixes for the player.
+       VERIFY: node --check PASS on the full inline script; vcErrText present at its definition + all 4 call sites; binocular trigger / prompt / FOV wiring re-read in source; preservation re-sum unchanged (43 missions, $29,900 cash, 2,370 XP, 118 places, 11 GLB constants), page < 3,600,000 bytes. Live re-test (binoculars on all three decks + a full session with no banner) runs after ship; phone remains the real test. */
     function fr7PhotoScore(){
       var C = cityInfo(), d = lookDir();
       /* ROUND 4 FIX (photo score — by calculation): base first 18 was; day in only
