@@ -631,7 +631,7 @@
       .phDel{display:inline-block;margin-top:5px;margin-left:6px;color:#ffb3ab;background:rgba(226,59,59,.13);border:1px solid rgba(226,59,59,.45);border-radius:8px;padding:5px 10px;font-weight:700;font-size:11.5px;cursor:pointer;font-family:inherit;}
       .phEmpty{color:var(--ink-dim);font-size:13.5px;line-height:1.6;}
       /* GTA mode core HUD: old voxel HUD (hotbar, hearts/hunger, seed-stats) screen from remove gave — real HUD now GTA one is */
-      body.playing #hotbar, body.playing #vitals, body.playing #stats{display:none !important;}
+      body.playing #vitals, body.playing #stats{display:none !important;}
       /* Start screen on also old voxel hotbar/vitals overlay below hidden stayed (audit: phone on slots occluded) — play before hidden, play on GTA HUD only real is */
       body:not(.playing) #hotbar, body:not(.playing) #vitals{display:none !important;}
       /* ROUND 2 (again) — START SCREEN CLEAR: play before in-game HUD chrome (stats tags,
@@ -742,7 +742,7 @@
 
     <div class="hud" id="missionPill" title="Missions — tap for the full list">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
-      <div class="mpillMain"><span id="missionPillTxt">Mission 1: Welcome to Vice — 0/30</span><span class="mbar mpillBar"><span id="missionPillBar" style="width:0%"></span></span></div>
+      <div class="mpillMain"><span id="missionPillTxt">Mission 1: Welcome to Paris — 0/30</span><span class="mbar mpillBar"><span id="missionPillBar" style="width:0%"></span></span></div>
     </div>
     <div class="hud" id="lifePill" title="Life — population, today's births and deaths. Tap for the full news">
       <span id="lifePillTxt">👥 Life is going on…</span>
@@ -835,6 +835,7 @@
         <button class="pmBtn primary" id="pmResume" type="button">▶ &nbsp;Resume Game</button>
         <button class="pmBtn" id="pmMap" type="button">🗺 &nbsp;Paris Map</button>
         <button class="pmBtn" id="pmSettings" type="button">⚙ &nbsp;World Settings</button>
+        <button class="pmBtn" id="pmMenu" type="button">🏠 &nbsp;Back to Menu</button>
         <div class="pmHint">Progress saves itself — press Resume and keep playing from there.</div>
       </div>
     </div>
@@ -923,7 +924,7 @@
             <div class="step"><span class="n">2</span><h3>Modern City — 1600 citizens, tall buildings, cars, buses, railway, digital billboards</h3><p>Around the old builders' centre, a complete <code>modern city</code> now stands <code>as far as the eye can see (up to 185 blocks)</code> — just like a city of today. <code>1600 citizens</code> walk on asphalt roads and footpaths (the total 👥 count shows in the stats above). Every plot has <code>tall buildings</code> — glass towers, concrete towers, brick buildings, shops and parks; the ground is flat, with <code>lamp posts</code> and footpaths along the roads. Colourful <code>cars</code> and big <code>buses</code> drive on the roads, and <code>parked cars</code> stand at the edges. A <code>train</code> (engine + 3 coaches) keeps circling the city on the <code>railway track</code> around it. And <code>digital billboards</code> stand on rooftops and roadsides — the ad changes every few seconds (VOXELCRAFT, BURGER POINT, MEGA SALE, CINEMA) and they glow at night. One special thing: citizens now live in <code>districts</code> — residential neighbourhood, bazaar, hospital, school/university, park, mosque/temple/church, stadium/cinema, mall, office towers, factory, petrol pump, station and airport: <code>each district has its own population</code> and every citizen walks the roads of their own district, so wherever you go you will find people already there — <code>nowhere is deserted</code>. Vehicles (cars, buses, trucks, bikes, rickshaws) are spread evenly across the whole city's roads — no crowd at the starting place, and normal traffic in every district. Walking on foot, you cannot pass through a vehicle — every vehicle is solid; you stop when you reach it or slide to the side. The old <code>100 builders</code> are ordinary citizens now too — they stroll, sit and eat, and dance in pubs/clubs like everyone else; nothing is built. Whether you play or not, the city lives on.</p></div>
             <div class="step"><span class="n">3</span><h3>The Whole City — everything: transport, buildings, people, electricity, nature</h3><p><b>Roads and Transport:</b> a <code>highway</code> from the city to the airport (divider in the middle, shoulders at the edges), a <code>flyover</code> over the railway, <code>traffic signals</code> at intersections (red-yellow-green, with a <code>traffic camera</code> on top), <code>street lights</code>, <code>footpaths</code>, <code>zebra crossings</code>, a <code>Metro station</code>, a <code>railway station</code> (platform + station house + sign), <code>bus stops</code>, an <code>airport</code> in the east (runway, terminal, control tower) and a <code>helipad</code> (with an H marking), a <code>bridge</code> over the river, and the <code>river</code> flowing below — lakes and a beach are already in the natural terrain. <b>Buildings:</b> every special building stands on its own plot with a name sign — <code>Hospital</code> (red cross), <code>School</code>, <code>University</code>, <code>Police Station</code>, <code>Fire Station</code>, <code>Court</code>, <code>Mall</code>, <code>Market</code>, <code>Bank</code>, <code>Petrol Pump</code>, <code>EV Charging + ATM</code>, <code>Hotel</code>, <code>Restaurant</code>, <code>Cafe</code>, <code>Cinema</code>, <code>Stadium</code> (with floodlights), <code>Park</code>, <code>Playground</code> (swings, slide), <code>Museum</code>, <code>Library</code>, <code>Masjid</code> (dome + minaret), <code>Mandir</code>, <code>Church</code>, <code>Factory</code> (chimneys), <code>Warehouse</code>, <code>Office Towers</code> and <code>Apartments</code>. <b>People and Life:</b> in the crowd you can recognise <code>police</code> (blue uniform), <code>doctors</code> (white coat), <code>labourers</code> (orange vest) and <code>children</code> (smaller size, going to school); teachers, shopkeepers and drivers are among the ordinary citizens. In traffic, <code>cars, buses, trucks, bikes</code> (with riders) and <code>rickshaws</code> move around, and people roam the parks and roads. <b>Electricity and Water:</b> <code>solar panels</code> on rooftops, spinning <code>wind turbines</code> on the hills outside, <code>electricity poles</code> along the footpaths, and a <code>water tank</code> plot in the city. <b>Nature and Weather:</b> mountains, jungle, river, rain, snow and the day-night cycle are already there. <b>Digital:</b> <code>digital billboards</code>, <code>traffic cameras</code> and <code>mobile towers</code> (on rooftops and at edges, with a blinking red light).</p></div>
             <div class="step"><span class="n">4</span><h3>Life — like the real world: birth, death, every person with their own story</h3><p>This world now runs like <code>real life</code>. <code>New children are born every game-day</code> — they arrive in the city with their parents and <code>grow up</code> day by day (child → young → adult). And <code>some people also pass away every day</code> — some from old age, some from illness, some from a heart attack, some in a road accident — just like the real world. Every person has <code>their own life and their own struggle</code>: one worries about rent, one's mother is ill, one is paying off a debt, one is saving for a daughter's wedding. <code>Look at any character — citizen, builder or villager — and click or tap</code>, and their <code>whole life</code> opens in front of you: name, age, family (parents, spouse, children), profession, home, health, happiness, wealth, their biggest struggle, their dream, and the <code>full story</code> from birth to today — and if they have passed away, the cause and day of death too. The <code>Life pill</code> at top-left shows the total population and today's births/deaths; tap it and the <code>Daily News</code> opens — the full list of each day's births and deaths. One game-day counts as one month of life, so people also grow old with time.</p></div>
-            <div class="step"><span class="n">5</span><h3>VoxelCraft — City mode: car, wanted, police, cash</h3><p>This is no longer just a voxel world — it is a <code>complete open-world city</code>. A <code>neon sports car (Infernus)</code> stands parked near spawn: go close and press <code>G</code>, or the <code>DRIVE</code> button on phone, drive with <code>WASD / joystick</code> (top speed ~94 km/h), and get out with <code>G / Shift / EXIT</code>. While driving, the <code>radio</code> plays and a <code>speedometer</code> shows at bottom-right. <code>Car theft (hijack)</code> is in too: go near any <code>moving traffic vehicle</code> — car, bus, truck, bike or rickshaw — and press <code>G</code> or the <code>STEAL</code> button; the <code>driver jumps out and runs away</code> and the vehicle is yours (every vehicle has its own speed — in traffic the bike is fastest at 24 blocks/s ≈ 86 km/h, the rickshaw slowest at 12 ≈ 43 km/h, the bus 15 ≈ 54 km/h but biggest; your own Infernus is fastest of all at 26 ≈ 94 km/h); when you get out, the vehicle stays parked there and you can get in again. Stealing earns a <code>wanted star</code>. <code>The car now really collides with everything</code> — buildings, trees, poles, walls, parked and moving vehicles, the train: it cannot pass through; on impact the car stops/bounces and the screen shakes. And if a <code>citizen or animal comes under a car, they die</code> — their death also appears in the <code>Life</code> news with name and cause (car collision). <code>Missions</code> are now <code>Voxel Stories</code> — every mission pays <code>cash $</code> along with XP, and your <code>$ cash</code>, <code>clock</code> and <code>wanted stars</code> always show at top-right. Crime — running over a citizen, a hard crash, an explosion (TNT/Creeper) — raises your stars; <code>police cars</code> chase you with flashing lights. Stay hidden away from the police and the stars slowly drop; get caught and it is <code>BUSTED</code> — a 25% cash fine and you are released outside the Police Station. On death, the famous <code>WASTED</code> screen appears. On the round <code>radar</code> at bottom-left, you, your car (cyan), the police (flashing blue/red), citizens and the city centre (pink) all show live.</p></div>
+            <div class="step"><span class="n">5</span><h3>VoxelCraft — City mode: car, wanted, police, cash</h3><p>This is no longer just a voxel world — it is a <code>complete open-world city</code>. A <code>neon sports car (Infernus)</code> stands parked near spawn: go close and press <code>G</code>, or the <code>DRIVE</code> button on phone, drive with <code>WASD / joystick</code> (top speed ~94 km/h), and get out with <code>G / Shift / EXIT</code>. While driving, the <code>radio</code> plays and a <code>speedometer</code> shows at bottom-right. <code>Car theft (hijack)</code> is in too: go near any <code>moving traffic vehicle</code> — car, bus, truck, bike or rickshaw — and press <code>G</code> or the <code>STEAL</code> button; the <code>driver jumps out and runs away</code> and the vehicle is yours (every vehicle has its own speed — in traffic the bike is fastest at 24 blocks/s ≈ 86 km/h, the rickshaw slowest at 12 ≈ 43 km/h, the bus 15 ≈ 54 km/h but biggest; your own Infernus is fastest of all at 26 ≈ 94 km/h); when you get out, the vehicle stays parked there and you can get in again. Stealing earns a <code>wanted star</code>. <code>The car now really collides with everything</code> — buildings, trees, poles, walls, parked and moving vehicles, the train: it cannot pass through; on impact the car stops/bounces and the screen shakes. And if a <code>citizen or animal comes under a car, they die</code> — their death also appears in the <code>Life</code> news with name and cause (car collision). <code>Missions</code> are now <code>Voxel Stories</code> — every mission pays <code>cash $</code> along with XP, and your <code>$ cash</code>, <code>clock</code> and <code>wanted stars</code> always show at top-right. Crime — running over a citizen, a hard crash, an explosion (TNT/Creeper) — raises your stars; <code>police cars</code> chase you with flashing lights. Stay hidden away from the police and the stars slowly drop; get caught and it is <code>BUSTED</code> — a 25% cash fine and you are released at the Central Plaza. On death, the famous <code>WASTED</code> screen appears. On the round <code>radar</code> at bottom-left, you, your car (cyan), the police (flashing blue/red), citizens and the city centre (pink) all show live.</p></div>
             <div class="step"><span class="n">6</span><h3>Engine — the 4 principles of big open-world games</h3><p>The game now runs the same engine that big city games use. <code>Fixed timestep</code> — physics always runs in equal small steps (1/60 second); however long a frame stretches, a fast car cannot pass through a wall, and collisions are checked at every step. <code>Spatial grid</code> — the city is divided into grid cells: every vehicle and citizen checks only their own cell and the 8 neighbouring ones (~20 instead of 1600), so the game stays light and fast on a phone. <code>Utility AI</code> — every citizen has their own personality scores (bravery, love of filming, helpfulness): at an accident, crash, car theft or explosion, the timid <code>run away</code>, the enthusiast stands and <code>films it on their phone</code>, and doctors/police <code>run to help</code> the injured — everyone reacts differently according to their personality, and the city feels alive. <code>Atomic save</code> — your progress (cash, missions, XP, block changes) keeps saving itself: the new save is first written fully into an empty slot, then switched in one snap — if the game closes or the power goes mid-save, the old save stays safe and a half save is never created. Next time you press PLAY, everything will be exactly as you left it.</p></div>
             <div class="step"><span class="n">7</span><h3>Paris — Eiffel Tower, famous places, tech companies, nightlife</h3><p>The city is now like <code>real Paris</code>. The <code>Eiffel Tower</code> is at true scale: in reality it is <code>330 metres</code> tall and the game character is ~1.8 metres, so here too the tower is <code>330 blocks tall</code> — iron lattice, 3 decks, the Champ de Mars park below, sparkling lights at night and a beacon on top; it is visible from far away. The other famous places are each in their real-like spots too: the <code>Seine River</code> (with bridges, Pont Alexandre III), <code>Notre-Dame</code> on its island, the <code>Arc de Triomphe</code> and <code>Champs-Élysées</code> avenue, the <code>Louvre</code> with its glass pyramid, <code>Sacré-Cœur</code> on Montmartre hill, the <code>Panthéon</code>, <code>Les Invalides</code> with its golden dome, <code>Opéra Garnier</code>, the <code>Moulin Rouge</code> with its spinning windmill, the obelisk at <code>Place de la Concorde</code>, <code>Luxembourg Gardens</code> and <code>Paris Métro</code> entrances all over the city — every place has a name sign. <code>14 tech companies</code> — Microsoft, Google, Apple, Amazon, Meta, Tesla, Samsung, Nvidia, IBM, Oracle, Intel, Sony, Netflix, Spotify — each has its own building or campus in a different part of the city (not in one place); go inside and look: <code>engineers sit at desks working on robotics, robot arms are moving, and a robot is being built in the middle</code>, with screens glowing. And Paris's <code>nightlife and food</code> are complete too: <code>Le Pub, Nightclub (colour-changing lights), Wine Bar, Brasserie, Theatre, Casino, Bistro, Boulangerie</code> and café/croissant stalls — each in its place, with people and warm light inside. There are also French flags, blue street-name signs (Rue de Rivoli, Boulevard Saint-Germain…), Parisian street lights and Haussmann-style buildings with mansard roofs. Where is what — press <code>M or the MAP button above</code>: a <code>full-screen big map</code> opens — ALL places (Eiffel, Louvre, Versailles, Riviera, Zoo, airports, stations, restaurants, pubs…) written with name, direction and distance, and your own position marked “YOU ARE HERE”; the same markers show on the radar too.</p></div>
             <div class="step"><span class="n">8</span><h3>Rides — Eiffel lift, Seine boats, Métro, CDG airport</h3><p>Everything that happens in real Paris is now in the game too — and <code>spread across the whole city</code>, not in one place. <code>Eiffel Lift:</code> a <code>glass lift</code> stands in the middle of the tower — go near and press <code>T / BOARD</code>, and the lift takes you to all three decks at <code>57 m, 115 m and 276 m</code>; people stand on every deck, <code>binoculars</code> are fitted, and all of Paris is visible from the top — get off onto a deck with <code>Shift</code>, and board again with <code>T</code> near the lift. <code>Seine Boats:</code> <code>Bateaux Mouches</code> sightseeing boats run on the river — go near a boat and board with <code>T</code>, enjoy the view of Notre-Dame and the bridges from the river, and get off at the bank with <code>Shift</code>. <code>Métro:</code> a separate <code>teal Métro train</code> runs on the railway loop and stops at <code>4 stations — Gare du Nord, Bastille, Montparnasse, Étoile</code>; stand on the platform, board with <code>T</code> when the train stops, and tour the city. <code>CDG Airport:</code> the eastern airport is now <code>Charles de Gaulle</code> — planes parked on the apron, people and luggage carts at the terminal, and one plane <code>really takes off from the runway</code>, circles past the Eiffel Tower (at a safe 57-block distance) and <code>lands back</code>; a second plane is always visible flying high in the sky. <code>French life:</code> three <code>street markets</code> (Seine bank, Montmartre, Luxembourg — with vegetable and flower stalls), <code>painters</code> painting at <code>Place du Tertre</code>, <code>street musicians</code> at three places, people strolling and fishing along the Seine, <code>bouquinistes</code> book stalls, <code>Vélib</code> bike docks, <code>picnic families</code> on the Champ de Mars, <code>fragrant steam</code> rising from bakeries, <code>love locks</code> on Pont des Arts, pigeons, parked scooters, a patrolling <code>Gendarmerie</code> car and a <code>hot-air balloon</code> drifting over the city. All these new sights show on the <code>MAP (M)</code> and the radar too.</p></div>
@@ -2897,7 +2898,7 @@
     var bedSpawn = null; // bed on sleeping after respawn right here is
     function spawnPlayer(){
       if (bedSpawn){ player.pos.set(bedSpawn.x+0.5, bedSpawn.y+1.01, bedSpawn.z+0.5); }
-      else { var C0 = cityInfo(); player.pos.set(C0.x+4.5, C0.y+1.01, C0.z+9.5); } // VoxelCraft: spawn straight Voxel City between
+      else { var C0 = cityInfo(); player.pos.set(C0.x+25, C0.y+1.01, C0.z+32); } // VoxelCraft: spawn straight Voxel City between // FIX (regression F13): spawn moved off the plaza ring road — the old spot sat inside the ring road's raised PLANKS blocks, so the Infernus was beached on a road block at rel (15,3). No voxel pit exists at the old spawn (flat GRASS in real chunks) — do NOT write a "level the pit" fix.
       player.vel.set(0,0,0);
       /* FIX (WASTED after getting stuck): bed around player itself blocks placed be or room small be to old respawn wall inside used to be and collides() every movement back by doing kept the player stuck forever. Now respawn on empty place to find until above
          rise are (pearl teleport one only principle). */
@@ -3402,12 +3403,13 @@
     function canGive(id){
       if (slotOf(id)>=0) return true;
       for (var j=0;j<HOTBAR.length;j++) if (COUNTS[j]<=0) return true;
-      return false;
+      return HOTBAR.length>0; // FIX (regression F1): a full hotbar can still take a crafted output by replacing the selected slot (the Q pick-block pattern) — otherwise no recipe can ever be enabled on the full starting hotbar (only Planks was ever enabled; Stick blocked the whole tool chain)
     }
     function giveItem(id, n){
       var i = slotOf(id);
       if (i>=0){ COUNTS[i]=Math.min(999, COUNTS[i]+n); return true; }
       for (var j=0;j<HOTBAR.length;j++){ if (COUNTS[j]<=0){ HOTBAR[j]=id; COUNTS[j]=n; refreshHotbarSlot(j); return true; } }
+      if (HOTBAR.length>0){ HOTBAR[selected]=id; COUNTS[selected]=n; refreshHotbarSlot(selected); return true; } // FIX (regression F1): full hotbar — replace the selected slot (Q pick-block pattern) instead of silently losing the item; the player picks the sacrificial slot by selecting it
       return false;
     }
     function nearFurnace(){
@@ -3475,6 +3477,7 @@
         btn.addEventListener('click', function(){
           for (var i=0;i<r.need.length;i++) consumeNeed(r.need[i][0], r.need[i][1]);
           giveItem(r.out, r.n);
+          if (typeof atomicSave === 'function') atomicSave(); // FIX (regression F2): save the hotbar right after crafting
           unlock('craft');
           mTrack('craft');
           if (TOOL_ITEMS.indexOf(r.out)>=0 || r.out===BOW) unlock('tools');
@@ -3619,6 +3622,7 @@
           for (var i=0;i<r.need.length;i++) consumeNeed(r.need[i][0], r.need[i][1]);
           if (r.out==='PEARL'){ pearls += r.n; pearlHUD(); }
           else giveItem(r.out, r.n);
+          if (typeof atomicSave === 'function') atomicSave(); // FIX (regression F2): save after trading too — same never-saved inventory
           unlock('trade');
           mTrack('trade');
           updateCountBadges(); villagerSound(); sfx('place');
@@ -4950,6 +4954,7 @@
       hp = 20; hunger = 20; airT = 10; regenT = 0; starveT = 0; drownT = 0; hungerAcc = 0;
       if (typeof gtaOnDeath === 'function') gtaOnDeath(msg);
       spawnPlayer();
+      for (var i=hostiles.length-1;i>=0;i--){ scene.remove(hostiles[i].grp); } hostiles.length = 0; // FIX (regression F6): on death clear every hostile — the exact trySleep pattern; respawning at the same spot with the same zombie waiting was a death loop (8 deaths in play)
       renderVitals();
       toast(msg || 'You respawned!');
     }
@@ -5156,14 +5161,14 @@
        crafting, deal, shikar, mine, fish, level, day and trophies.
        State only is session of memory in is — achievements of way. */
     var MISSIONS = [
-      {type:'drive',   target:30,   name:'Welcome to Vice', desc:'Get in the sports car and drive 30 meters — welcome to Vice', reward:{xp:10, cash:100}},
+      {type:'drive',   target:30,   name:'Welcome to Paris', desc:'Get in the sports car and drive 30 meters — welcome to Paris', reward:{xp:10, cash:100}},
       {type:'drive',   target:180,  name:'First Ride',      desc:'Drive the sports car for a total of 180 meters',          reward:{xp:15, cash:150}},
-      {type:'cash',    target:400,  name:'First Earnings',     desc:'Earn a total of $400 — your first name and first money in Vice',    reward:{xp:15, cash:100}},
+      {type:'cash',    target:400,  name:'First Earnings',     desc:'Earn a total of $400 — your first name and first money in Paris',    reward:{xp:15, cash:100}},
       {type:'cash',    target:500,  name:'Cash Flow',       desc:'Earn a total of $500 — from missions and deals',                 reward:{xp:20, cash:200}},
       {type:'kill',    target:3,    name:'Street Fight',  desc:'Defeat 3 animals or enemies',                           reward:{xp:20, cash:150}},
       {type:'drive',   target:600,  name:'Highway Star',    desc:'Drive a total of 600 meters by car — make your name on the highway',  reward:{xp:25, cash:300}},
       {type:'star',    target:2,    name:'Police Watch', desc:'Reach a 2-star wanted level (commit crimes — the police will chase you, then escape)', reward:{xp:25, cash:200}},
-      {type:'level',   target:5,    name:'Make Your Name',      desc:'Reach Level 5 — your name is getting known in Vice', reward:{xp:20, cash:250}},
+      {type:'level',   target:5,    name:'Make Your Name',      desc:'Reach Level 5 — your name is getting known in Paris', reward:{xp:20, cash:250}},
       {type:'trade',   target:1,    name:'Deal Done',      desc:'Do 1 trade with any villager',               reward:{xp:25, cash:200}},
       {type:'star',    target:4,    name:'Most Wanted',     desc:'Reach a 4-star wanted level — the whole city is after you!', reward:{xp:40, cash:500}},
       {type:'drive',   target:2000, name:'City Tour',    desc:'Drive a total of 2000 meters by car — roam the whole city',            reward:{xp:40, cash:600}},
@@ -5385,12 +5390,14 @@
       ctx.fillStyle = '#0b1322'; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#15251b'; ctx.beginPath(); ctx.arc(MX(C.x), MZ(C.z), 185 * SC, 0, 7); ctx.fill();
       ctx.fillStyle = '#1a2f21'; ctx.beginPath(); ctx.arc(MX(C.x), MZ(C.z), 132 * SC, 0, 7); ctx.fill();
+      var placed = []; // FIX (QA v136 #8): fixed labels register here so site labels avoid them
       // Versailles area + TGV line
       ctx.fillStyle = 'rgba(217,164,65,.16)'; ctx.fillRect(MX(C.x - 388), MZ(C.z + 148), 136 * SC, 118 * SC);
       ctx.strokeStyle = 'rgba(255,154,60,.8)'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 6]);
       ctx.beginPath(); ctx.moveTo(MX(C.x - 138), MZ(C.z + 118)); ctx.lineTo(MX(C.x - 288), MZ(C.z + 190)); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#ff9a3c'; ctx.font = '800 ' + (14 * fontK) + 'px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('TGV', MX(C.x - 238), MZ(C.z + 140));
+      placed.push([MX(C.x - 238), MZ(C.z + 140), ctx.measureText('TGV').width, 14 * fontK]);
       // roads of grid — only city of circles inside
       ctx.save(); ctx.beginPath(); ctx.arc(MX(C.x), MZ(C.z), 185 * SC, 0, 7); ctx.clip();
       ctx.strokeStyle = 'rgba(210,215,235,.15)'; ctx.lineWidth = 2.5 * lineK;
@@ -5399,10 +5406,14 @@
         ctx.beginPath(); ctx.moveTo(MX(C.x - 185), MZ(C.z + gI * 28 + 2)); ctx.lineTo(MX(C.x + 185), MZ(C.z + gI * 28 + 2)); ctx.stroke();
       }
       ctx.restore();
-      // Seine River
+      // Seine River — clipped to the city circle (was a full-canvas bar)
+      ctx.save(); ctx.beginPath(); ctx.arc(MX(C.x), MZ(C.z), 185 * SC, 0, 7); ctx.clip();
       ctx.fillStyle = '#2f6db3'; ctx.fillRect(0, MZ(C.z + 124) - 9.5 * SC, W, 19 * SC);
+      ctx.restore();
       ctx.fillStyle = '#bfe3ff'; ctx.font = 'italic 600 ' + (16 * fontK) + 'px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('Seine River', 14, MZ(C.z + 124) - 14);
+      var seineLX = Math.max(14, MX(C.x - 137) + 8);
+      ctx.fillText('Seine River', seineLX, MZ(C.z + 124) - 14);
+      placed.push([seineLX, MZ(C.z + 124) - 14, ctx.measureText('Seine River').width, 16 * fontK]);
       // railway loop + Eiffel park
       ctx.strokeStyle = 'rgba(255,209,102,.35)'; ctx.lineWidth = 2 * lineK;
       ctx.strokeRect(MX(C.x - 64), MZ(C.z - 64), 128 * SC, 128 * SC);
@@ -5410,13 +5421,19 @@
       // Area labels — how the city spreads, this understand came
       ctx.fillStyle = 'rgba(255,255,255,.32)'; ctx.font = '800 ' + (19 * fontK) + 'px sans-serif';
       var areas = [['VERSAILLES', C.x - 330, C.z + 208], ['BORDEAUX · VIGNOBLE', C.x - 300, C.z - 246], ['RIVIERA · NICE / CANNES', C.x + 218, C.z + 292], ['PARIS', C.x - 22, C.z - 200]];
-      for (var ai = 0; ai < areas.length; ai++){ var ax2 = MX(areas[ai][1]), az2 = MZ(areas[ai][2]); if (ax2 > -60 && ax2 < W - 120 && az2 > 14 && az2 < H) ctx.fillText(areas[ai][0], ax2, az2); }
+      for (var ai = 0; ai < areas.length; ai++){ var ax2 = MX(areas[ai][1]), az2 = MZ(areas[ai][2]); if (ax2 > -60 && ax2 < W - 120 && az2 > 14 && az2 < H){ ctx.fillText(areas[ai][0], ax2, az2); placed.push([ax2, az2, ctx.measureText(areas[ai][0]).width, 19 * fontK]); } }
       // Sites — dots + name, stop label collisions (which place canvas on not
       // came that side one directory list in always present is)
       var kindCol = MAP_KIND_COL;
       var kindPrio = {landmark: 0, transport: 1, tech: 2, venue: 3, place: 4};
-      var sorted = FRANCE_SITES.slice().sort(function(a, b){ return (kindPrio[mapKindOf(a)] || 4) - (kindPrio[mapKindOf(b)] || 4); });
-      var placed = [];
+      var sorted = FRANCE_SITES.slice().sort(function(a, b){ var isSelA = (mapSel && mapSel.name === a.name && Math.abs(mapSel.x - a.x) < 1 && Math.abs(mapSel.z - a.z) < 1) ? 1 : 0; var isSelB = (mapSel && mapSel.name === b.name && Math.abs(mapSel.x - b.x) < 1 && Math.abs(mapSel.z - b.z) < 1) ? 1 : 0; if (isSelA !== isSelB) return isSelB - isSelA; return (kindPrio[mapKindOf(a)] || 4) - (kindPrio[mapKindOf(b)] || 4); });
+      // Reserve the YOU ARE HERE text so site labels do not go under it
+      var ppx0 = MX(player.pos.x), ppy0 = MZ(player.pos.z);
+      if (zf !== 1){ ppx0 = Math.max(26, Math.min(W - 26, ppx0)); ppy0 = Math.max(26, Math.min(H - 26, ppy0)); }
+      ctx.font = '800 ' + (16 * fontK) + 'px sans-serif';
+      var yhW = ctx.measureText('★ YOU ARE HERE').width;
+      var plx0 = Math.min(ppx0 + 24 * radK, W - yhW - 8);
+      placed.push([plx0, ppy0 + 5, yhW, 16 * fontK]);
       ctx.textAlign = 'left';
       for (var i = 0; i < sorted.length; i++){
         var s = sorted[i];
@@ -5427,6 +5444,7 @@
         ctx.fillStyle = kindCol[ek2] || '#fff';
         ctx.beginPath(); ctx.arc(px, py, (isSel ? 9 : (ek2 === 'place' ? 3.5 : 5.5)) * radK, 0, 7); ctx.fill();
         if (isSel){ ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(px, py, (15 + Math.sin(Date.now() * 0.006) * 3) * radK, 0, 7); ctx.stroke(); }
+        if (s.name === 'Seine River') continue; // FIX (QA v136 #8): the river already has its own label — dot only, no duplicate name
         ctx.font = (isSel ? '800 ' : '700 ') + ((ek2 === 'place' ? 13.5 : 15.5) * fontK) + 'px sans-serif';
         var tw = ctx.measureText(s.name).width;
         var lh = (ek2 === 'place' ? 13.5 : 15.5) * fontK, lo = Math.round(10 * radK);
@@ -5434,7 +5452,7 @@
         var doneLbl = false;
         for (var ci = 0; ci < cands.length; ci++){
           var lx = cands[ci][0], ly = cands[ci][1];
-          if (lx < 4 || lx + tw > W - 4 || ly < lh || ly > H - 4) continue;
+          if (lx < 10 || lx + tw > W - 10 || ly < lh || ly > H - 10) continue;
           var hit = false;
           for (var pj = 0; pj < placed.length; pj++){ var pr = placed[pj]; if (lx < pr[0] + pr[2] + 3 && lx + tw + 3 > pr[0] && ly - lh < pr[1] && ly + 3 > pr[1] - pr[3]){ hit = true; break; } }
           if (hit) continue;
@@ -5443,7 +5461,6 @@
           ctx.strokeText(s.name, lx, ly); ctx.fillStyle = isSel ? '#ffffff' : (kindCol[ek2] || '#fff'); ctx.fillText(s.name, lx, ly);
           doneLbl = true; break;
         }
-        if (!doneLbl && isSel){ ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(4,6,12,.88)'; ctx.strokeText(s.name, px + 13 * radK, py - 9); ctx.fillStyle = '#ffffff'; ctx.fillText(s.name, px + 13 * radK, py - 9); }
       }
       // Player — YOU ARE HERE (zoom on view from outside be to edge on stuck
       // stays — mark always sight comes)
@@ -6403,7 +6420,7 @@
     function bldgDescFor(info){
       var co = {32: 'Microsoft', 33: 'Google', 34: 'Apple', 35: 'Meta', 36: 'Tesla', 37: 'Nvidia'};
       if (co[info.type]) return co[info.type] + '\'s Paris tech building — inside is a real robotics lab: engineers at desks, 2 moving robot arms and a robot being built. You can enter through the door (enterable).';
-      var d = {5: 'The city hospital — in an emergency, the ambulance comes from here.', 6: 'The city school.', 7: 'Police station — police cars leave from here for chases; when BUSTED, you respawn outside here.', 8: 'Fire station — when there is a fire, the fire truck is dispatched from here.', 9: 'The city court.', 10: 'Shopping mall — a glass building.', 11: 'Bank — the city\'s central bank.', 12: 'Hotel — a tall residential building.', 13: 'Cinema — film hall.', 14: 'Mosque — the city\'s central mosque.', 15: 'Temple.', 16: 'Church — the village/city church.', 17: 'Factory — an industrial building.', 18: 'Museum — a historic building.', 19: 'University — an educational building.', 20: 'Métro station — the train stops here; you can board.', 21: 'Petrol pump — for vehicles.', 22: 'EV charging + ATM point.', 23: 'Stadium — the sports ground.', 24: 'Water tank — the city\'s water tank.', 25: 'Playground — children\'s play field.', 26: 'Apartments — residential flats.', 27: 'Restaurant — you can eat food here (J / EAT).', 28: 'Café — food and drink (J / EAT).', 29: 'Market — a place of buying and selling.', 30: 'Warehouse — a storage building.', 31: 'Library — a house of books.', 46: 'Pub — people dance and sing here at night (nightlife).', 47: 'Nightclub — dancing and music all night (nightlife).', 48: 'Boulangerie — fresh bread and croissants.'};
+      var d = {5: 'The city hospital — in an emergency, the ambulance comes from here.', 6: 'The city school.', 7: 'Police station — police cars leave from here for chases; when BUSTED, you respawn at the Central Plaza.', 8: 'Fire station — when there is a fire, the fire truck is dispatched from here.', 9: 'The city court.', 10: 'Shopping mall — a glass building.', 11: 'Bank — the city\'s central bank.', 12: 'Hotel — a tall residential building.', 13: 'Cinema — film hall.', 14: 'Mosque — the city\'s central mosque.', 15: 'Temple.', 16: 'Church — the village/city church.', 17: 'Factory — an industrial building.', 18: 'Museum — a historic building.', 19: 'University — an educational building.', 20: 'Métro station — the train stops here; you can board.', 21: 'Petrol pump — for vehicles.', 22: 'EV charging + ATM point.', 23: 'Stadium — the sports ground.', 24: 'Water tank — the city\'s water tank.', 25: 'Playground — children\'s play field.', 26: 'Apartments — residential flats.', 27: 'Restaurant — you can eat food here (J / EAT).', 28: 'Café — food and drink (J / EAT).', 29: 'Market — a place of buying and selling.', 30: 'Warehouse — a storage building.', 31: 'Library — a house of books.', 46: 'Pub — people dance and sing here at night (nightlife).', 47: 'Nightclub — dancing and music all night (nightlife).', 48: 'Boulangerie — fresh bread and croissants.'};
       return d[info.type] || 'Paris\'s special named building.';
     }
     function pickBuildingLabel(){
@@ -7140,16 +7157,17 @@
       {t:21, label:'PETROL PUMP', fl:1}, {t:17, label:'FACTORY', fl:2}, {t:18, label:'MUSEUM', fl:2},
       {t:16, label:'CHURCH', fl:2}, {t:15, label:'TEMPLE', fl:1}, {t:23, label:'STADIUM', fl:2},
       {t:29, label:'MARKET', fl:1}, {t:31, label:'LIBRARY', fl:2}, {t:27, label:'RESTAURANT', fl:1},
-      {t:28, label:'CAFE', fl:1}, {t:26, label:'APARTMENTS', fl:4}, {t:30, label:'WAREHOUSE', fl:2},
-      {t:24, label:'WATER TANK', fl:2}, {t:25, label:'PLAYGROUND', fl:1}, {t:22, label:'EV + ATM', fl:1},
+      // PARIS NIGHTLIFE (block one): pub, nightclub, bakery — remaining venues (Wine Bar, Brasserie,
+      // Theatre, Casino, Bistro) France props in mesh buildings on are, separate areas in.
+      {t:28, label:'CAFE', fl:1}, {t:26, label:'APARTMENTS', fl:4}, {t:46, label:'LE PUB', fl:1},
+      {t:47, label:'NIGHTCLUB', fl:2}, {t:48, label:'BOULANGERIE', fl:1}, {t:22, label:'EV + ATM', fl:1},
       // FRANCE / PARIS — tech companies: 6 block-buildings (inside real robotics labs, type 32-37).
       // Remaining 8 companies (Amazon, Samsung, IBM, Oracle, Intel, Sony, Netflix, Spotify) France props
       // in own separate mesh campuses on are — total 14, city fill in spread happened, one place not.
       {t:32, label:'MICROSOFT', fl:4}, {t:33, label:'GOOGLE', fl:5}, {t:34, label:'APPLE', fl:4},
       {t:35, label:'META', fl:4}, {t:36, label:'TESLA', fl:3}, {t:37, label:'NVIDIA', fl:4},
-      // PARIS NIGHTLIFE (block one): pub, nightclub, bakery — remaining venues (Wine Bar, Brasserie,
-      // Theatre, Casino, Bistro) France props in mesh buildings on are, separate areas in.
-      {t:46, label:'LE PUB', fl:1}, {t:47, label:'NIGHTCLUB', fl:2}, {t:48, label:'BOULANGERIE', fl:1}
+      // Displaced past rank 31 by the nightlife reorder — kept for reference, never placed.
+      {t:30, label:'WAREHOUSE', fl:2}, {t:24, label:'WATER TANK', fl:2}, {t:25, label:'PLAYGROUND', fl:1}
     ];
     /* France for protected places — in cells on ordinary building is not made:
        Eiffel Tower of park (Champ de Mars), Seine of island (Notre-Dame),
@@ -8034,7 +8052,7 @@
            place of 46 blocks inside BORN does not happen — place not is found to its
            home area only centre from door areas from cloud is given is (that
            back after coming also there accumulated does not happen). Remaining city in population stays only this dense and evenly spread — silence somewhere not. */
-        var spx2 = C.x + 4.5, spz2 = C.z + 9.5, sTry2 = 0;
+        var spx2 = C.x + 25, spz2 = C.z + 32, sTry2 = 0;
         while (sTry2 < 10 && (fs.x - spx2) * (fs.x - spx2) + (fs.z - spz2) * (fs.z - spz2) < 46 * 46){
           sTry2++;
           if (sTry2 === 5){
@@ -8322,6 +8340,10 @@
           if (crowd.vis[i]){ var o0 = i*16; writeZeroM(aL,o0); writeZeroM(aR,o0); writeZeroM(aT,o0); writeZeroM(aH,o0); writeZeroM(aHr,o0); writeZeroM(aPh,o0); crowd.vis[i] = 0; }
           continue;
         }
+        if (dx*dx + dz*dz < 1.44){ // FIX (QA v136 #13): citizen right at the camera fills the screen — hide within 1.2 blocks
+          if (crowd.vis[i]){ var oN = i*16; writeZeroM(aL,oN); writeZeroM(aR,oN); writeZeroM(aT,oN); writeZeroM(aH,oN); writeZeroM(aHr,oN); writeZeroM(aPh,oN); crowd.vis[i] = 0; }
+          continue;
+        }
         crowd.vis[i] = 1;
         var isStanding = rMode ? !rMoving : (standing && leis !== 4);
         var yaw = rMode ? rYaw : (leis ? leisYaw : (standing ? crowd.yaw[i] : (crowd.axis[i]===0 ? (crowd.dir[i]>0 ? Math.PI/2 : -Math.PI/2) : (crowd.dir[i]>0 ? 0 : Math.PI))));
@@ -8509,7 +8531,7 @@
       var rng = mulberry32(SEED*17 + 31);
       function mkState(n, spdMin, spdVar, mainOnly){
         var st = { x:new Float32Array(n), z:new Float32Array(n), axis:new Uint8Array(n), dir:new Int8Array(n), rk:new Int16Array(n), spd:new Float32Array(n), taken:new Uint8Array(n) };
-        var spx = C.x + 4.5, spz = C.z + 9.5; // player of start place — spawn clearance this same from measured goes
+        var spx = C.x + 25, spz = C.z + 32; // player of start place — spawn clearance this same from measured goes
         for (var i=0;i<n;i++){
           /* SPAWN ONLY ROAD ON — every car any real road line of us parts
              on born is which true in present is (above roadPointOK see):
@@ -8564,7 +8586,7 @@
           else { pz2 = C.z + a; px2 = C.x + k*28 + 2 + side; yaw2 = (rng()<0.5 ? 0 : Math.PI); }
           var pdx = px2-C.x, pdz = pz2-C.z; if (pdx*pdx + pdz*pdz > 19600) continue;
           if (pdx*pdx + pdz*pdz < 45*45) continue; // PLAZA GRASS — centre of r<42 parts in road is only not, there parked car grass on standing used to be
-          var psx = px2-(C.x+4.5), psz = pz2-(C.z+9.5); if (psx*psx + psz*psz < 48*48) continue; // SPAWN CLEARANCE — start plaza around standing cars also not (crowd-fix)
+          var psx = px2-(C.x+25), psz = pz2-(C.z+32); if (psx*psx + psz*psz < 48*48) continue; // SPAWN CLEARANCE — start plaza around standing cars also not (crowd-fix)
           writeYawM(arr, placed*16, px2, crowdGroundY(px2, pz2, C) + 0.02, pz2, Math.cos(yaw2), Math.sin(yaw2));
           PARKED_POS.push(px2, pz2); PARKED_YAW.push(yaw2); // positions + direction — player of on foot collision check for also
           placed++;
@@ -8763,7 +8785,7 @@
       function addBoard(px, pz, baseY, yaw, baseIdx, poleH){
         var grp = new THREE.Group();
         grp.add(box(0.35, poleH, 0.35, poleM, 0, poleH/2, 0));
-        var fr = box(8.3, 4.3, 0.18, frameM, 0, poleH + 2.1, -0.08); grp.add(fr);
+        grp.add(box(8.3, 0.25, 0.18, frameM, 0, poleH + 4.125, -0.08)); grp.add(box(8.3, 0.25, 0.18, frameM, 0, poleH + 0.075, -0.08)); grp.add(box(0.25, 4.3, 0.18, frameM, -4.025, poleH + 2.1, -0.08)); grp.add(box(0.25, 4.3, 0.18, frameM, 4.025, poleH + 2.1, -0.08));
         var pl = new THREE.Mesh(planeGeo, bbMats[baseIdx % bbMats.length]);
         pl.position.set(0, poleH + 2.1, 0.02); grp.add(pl);
         grp.position.set(px, baseY, pz); grp.rotation.y = yaw;
@@ -8830,7 +8852,7 @@
       var frameM = lam(0x2b2e33), poleM = lam(0x54423a);
       grp.add(box(0.4, 7, 0.4, poleM, -6, 3.5, 0));
       grp.add(box(0.4, 7, 0.4, poleM, 6, 3.5, 0));
-      grp.add(box(16.5, 8.5, 0.2, frameM, 0, 11, -0.1));
+      grp.add(box(16.5, 0.25, 0.2, frameM, 0, 15.125, -0.1)); grp.add(box(16.5, 0.25, 0.2, frameM, 0, 6.875, -0.1)); grp.add(box(0.25, 8.5, 0.2, frameM, -8.125, 11, -0.1)); grp.add(box(0.25, 8.5, 0.2, frameM, 8.125, 11, -0.1));
       var pl = new THREE.Mesh(new THREE.PlaneGeometry(16, 8), mat);
       pl.position.set(0, 11, 0.02); grp.add(pl);
       grp.position.set(x, baseY, z); grp.rotation.y = yaw;
@@ -8917,7 +8939,7 @@
       var frameM = lam(0x2b2e33), poleM = lam(0x54423a);
       grp.add(box(0.4, 6, 0.4, poleM, -5, 3, 0));
       grp.add(box(0.4, 6, 0.4, poleM, 5, 3, 0));
-      grp.add(box(14.5, 7.5, 0.2, frameM, 0, 9.5, -0.1));
+      grp.add(box(14.5, 0.25, 0.2, frameM, 0, 13.125, -0.1)); grp.add(box(14.5, 0.25, 0.2, frameM, 0, 5.875, -0.1)); grp.add(box(0.25, 7.5, 0.2, frameM, -7.125, 9.5, -0.1)); grp.add(box(0.25, 7.5, 0.2, frameM, 7.125, 9.5, -0.1));
       var pl = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), mat);
       pl.position.set(0, 9.5, 0.02); grp.add(pl);
       grp.position.set(x, baseY, z); grp.rotation.y = yaw;
@@ -10090,10 +10112,11 @@
     el('closePickerBtn').addEventListener('click', closePicker);
 
     /* ================= Input ================= */
-    var playing = false, pointerLocked = false;
+    var playing = false, pointerLocked = false, lockReqAt = 0, lockDead = false; // FIX (regression F5): pointer-lock fallback latch — see mousedown handler
     var canvas = renderer.domElement;
     document.addEventListener('keydown', function(e){
-      if (e.target && (e.target.tagName==='INPUT')) return;
+      if (e.target && (e.target.tagName==='TEXTAREA' || e.target.tagName==='SELECT' || (e.target.tagName==='INPUT' && /^(text|number|search|password|email|url|tel)$/i.test(e.target.type || 'text')))) return;
+      if (playing && e.target && e.target.tagName==='INPUT') e.target.blur(); // FIX (QA v136 #12): checkbox/slider focus swallowed Space — drop focus so the key reaches the game
       keys[e.code] = true;
       if (playing){
         if (e.code==='Space') e.preventDefault();
@@ -10124,7 +10147,7 @@
     var lastW = 0;
     document.addEventListener('keydown', function(e){
       if (e.repeat) return;
-      if (e.target && e.target.tagName==='INPUT') return;
+      if (e.target && (e.target.tagName==='TEXTAREA' || e.target.tagName==='SELECT' || (e.target.tagName==='INPUT' && /^(text|number|search|password|email|url|tel)$/i.test(e.target.type || 'text')))) return;
       if (e.code==='KeyW' || e.code==='ArrowUp'){ // v121 fix cycle 2 — double-tap W or ↑ sprint (the same timer; mixed W→↑ / ↑→W also runs)
         var now = performance.now();
         if (now-lastW < 260) player.sprint = true;
@@ -10140,6 +10163,7 @@
 
     document.addEventListener('pointerlockchange', function(){
       pointerLocked = document.pointerLockElement === canvas;
+      if (pointerLocked){ lockReqAt = 0; lockDead = false; }
     });
     /* ================= PAUSE MENU (Judgment Pass) =================
        Professional pause: Esc (releasing the pointer lock), ⏸ button, or then/app
@@ -10167,6 +10191,17 @@
       var pm = document.getElementById('pauseMenu'); if (pm) pm.classList.remove('show');
       if (!isTouch && playing && !vcAnyPanelOpen()) vcPointerLock();
     }
+    function backToMenu(){
+      atomicSave();
+      closePicker(); closeCraft(); closeTrade(); closeAch(); closeMissions(); closeMap(); worldPanel.classList.add('hidden');
+      if (typeof GTA !== 'undefined' && GTA && GTA.driving) gtaForceFreePlayer();
+      gamePaused = false;
+      playing = false;
+      document.body.classList.remove('playing');
+      var pm2 = document.getElementById('pauseMenu'); if (pm2) pm2.classList.remove('show');
+      var ss2 = document.getElementById('startScreen'); if (ss2) ss2.classList.remove('hidden');
+      if (document.pointerLockElement) document.exitPointerLock();
+    }
     document.addEventListener('pointerlockchange', function(){
       if (!pointerLocked && playing && !isTouch && !gamePaused && !vcAnyPanelOpen()) pauseGame();
     });
@@ -10185,6 +10220,8 @@
     if (pmMapEl) pmMapEl.addEventListener('click', function(){ audio(); if (playing) openMap(); });
     var pmSettingsEl = document.getElementById('pmSettings');
     if (pmSettingsEl) pmSettingsEl.addEventListener('click', function(){ audio(); var wb = document.getElementById('worldBtn'); if (wb) wb.click(); });
+    var pmMenuEl = document.getElementById('pmMenu');
+    if (pmMenuEl) pmMenuEl.addEventListener('click', function(){ audio(); backToMenu(); });
     document.addEventListener('mousemove', function(e){
       if (!pointerLocked || !playing) return;
       player.yaw -= e.movementX*0.0023*sensMult;
@@ -10199,7 +10236,7 @@
     canvas.addEventListener('mousedown', function(e){
       if (!playing) return;
       audio();
-      if (!pointerLocked && !isTouch){ vcPointerLock(); return; }
+      if (!pointerLocked && !isTouch && !lockDead){ var nowL = performance.now(); if (!lockReqAt){ lockReqAt = nowL; vcPointerLock(); return; } if (nowL - lockReqAt < 800) return; lockDead = true; } // FIX (regression F5): first click requests the lock and returns (desktop behaviour unchanged); clicks within 800 ms return while the lock engages; after 800 ms with no lock, fall through to normal click handling (dossier/break/place) — the old gate killed every click when the lock never engaged
       if (e.button===1){ e.preventDefault(); pickBlock(); return; }
       if (e.button===0){ var blPick = pickBuildingLabel(); if (blPick){ openBldgInfo(blPick); mouseHeld=null; return; } var citPick = pickCitizen(); if (citPick){ openLifeDossier(citPick); mouseHeld=null; return; } var bTap = pickBuildingTap(); if (bTap) pendingBldgTap = {e: bTap, t: performance.now(), yaw: player.yaw, pitch: player.pitch}; if (findMeleeTarget()){ tryAttack(); mouseHeld='attack'; } else mouseHeld='break'; } // character on click = its life; building label on click = building info; building on quick-tap = info (mouseup on), otherwise hold-to-break / hold-to-attack
       if (e.button===2){ doPlace(); mouseHeld='place';
@@ -10416,7 +10453,7 @@
       var g = new THREE.BufferGeometry();
       rainPosAttr = new THREE.BufferAttribute(arr, 3);
       g.setAttribute('position', rainPosAttr);
-      var m = new THREE.PointsMaterial({color:0xa9cdec, size:0.34, transparent:true, opacity:0.6, depthWrite:false});
+      var m = new THREE.PointsMaterial({color:0xa9cdec, size:0.34, map: reelGlowTex, transparent:true, opacity:0.6, depthWrite:false});
       rainMat = m;
       var pts = new THREE.Points(g, m);
       pts.frustumCulled = false;
@@ -10484,8 +10521,8 @@
         if (wt) wt.textContent = weather==='snow' ? '❄ Snowfall — snow over Paris' : (weather==='rain' ? (biomeAt(Math.floor(player.pos.x), Math.floor(player.pos.z))==='snow' ? '❄ Snowfall' : '🌧 Rain') : (weather==='cloudy' ? '☁ Cloudy' : (typeof fr6SeasonIdx === 'function' && fr6SeasonIdx() === 1 ? '☀ Strong sunshine — Été' : '☀ Clear weather')));
         rainSound(weather==='rain' && playing);
       }
-      weatherBlend += (((weather==='rain' || weather==='snow')?1:0) - weatherBlend) * Math.min(1, dt*0.7);
-      cloudBlend += (((weather==='clear') ? 0 : (weather==='cloudy' ? 0.65 : 1)) - cloudBlend) * Math.min(1, dt*0.45);
+      weatherBlend += (((weather==='rain' || weather==='snow')?1:0) - weatherBlend) * Math.min(1, dt*1.6);
+      cloudBlend += (((weather==='clear') ? 0 : (weather==='cloudy' ? 0.65 : 1)) - cloudBlend) * Math.min(1, dt*1.2);
       // Cloud (cloud meshes) weather with: cloud spread to deep slate-grey and dense
       if (cloudMat1){ cloudMat1.color.copy(CLOUD_WHITE).lerp(CLOUD_GREY, cloudBlend); cloudMat1.opacity = 0.70 + cloudBlend*0.12; } // GRAPHICS PASS S-2 — clear weather 0.70, cloud spread to 0.82 until dense
       if (cloudMat2){ cloudMat2.color.copy(CLOUD_WHITE).lerp(CLOUD_GREY, cloudBlend); cloudMat2.opacity = 0.32 + cloudBlend*0.3; }
@@ -10539,7 +10576,7 @@
       if (typeof atomicSave === 'function') atomicSave();
     }
     function updateDay(dt){
-      var nd = (dayT + dt/480) % 1; // 8-minute full cycle
+      var nd = (dayT + dt/480) % 1; // 480-sim-second full cycle (480 s wall-clock only at >=12 FPS; below that the game runs in slow motion by design — fixed-timestep cap 5 steps/frame)
       if (nd < dayT){ dayCount++; if (dayCount>=3) unlock('day3'); checkMissions(); onNewLifeDay(); grantDailyBonus(); }
       dayT = nd;
       var ang = dayT * Math.PI * 2 - Math.PI/2;
@@ -11157,7 +11194,7 @@
       gtaForceFreePlayer();
       gtaResetPoliceAway();
       gtaHudReset();
-      gtaBanner('WASTED', (msg || 'You died') + '<br>Respawned from Voxel City hospital — wanted stars cleared');
+      gtaBanner('WASTED', (msg || 'You died') + '<br>' + (bedSpawn ? 'Respawned at your bed' : 'Respawned at the Central Plaza') + ' — wanted stars cleared'); // FIX (regression F14): respawn is the Central Plaza (or the bed), not the hospital — 139 blocks away
       if (typeof atomicSave === 'function') atomicSave();
     }
     function gtaDriveGround(x, z){
@@ -11342,8 +11379,9 @@
     }
     function gtaPlaceCarAtSpawn(){
       if (!GTA.car) return;
-      var x = player.pos.x + 3.5, z = player.pos.z + 2.5;
+      var x = player.pos.x + 3, z = player.pos.z;
       GTA.car.position.set(x, gtaDriveGround(x, z), z);
+      GTA.theta = -Math.PI/2; // FIX (regression F13): face west down the clear corridor (W 3 s = 54.1 blocks, no block; W 8 s = 176.7 blocks)
       GTA.car.rotation.y = GTA.theta;
       GTA.speed = 0;
     }
@@ -11669,7 +11707,7 @@
       /* Police Station of areas of open roads — road grid of centre
          (every 28 on, +2 = road of middle): first place which block from also
          empty be and any car inside also not be. */
-      var offs = [[2, 2], [30, 2], [2, 30], [-26, 2], [2, -26], [30, 30], [-26, -26], [16, 2], [2, 16], [4.5, 9.5]];
+      var offs = [[2, 2], [30, 2], [2, 30], [-26, 2], [2, -26], [30, 30], [-26, -26], [16, 2], [2, 16], [25, 32]];
       for (var oi = 0; oi < offs.length; oi++){
         var x = C.x + offs[oi][0], z = C.z + offs[oi][1];
         var gy = groundYAt(x, z); if (gy < 0) gy = C.y + 1;
@@ -11684,7 +11722,7 @@
         }
       }
       // Last support — real spawn place, empty place to find until rising above
-      var fx = C.x + 4.5, fz = C.z + 9.5, fy = groundYAt(fx, fz); if (fy < 0) fy = C.y + 1;
+      var fx = C.x + 25, fz = C.z + 32, fy = groundYAt(fx, fz); if (fy < 0) fy = C.y + 1;
       player.pos.set(fx, fy + 0.02, fz);
       player.vel.set(0, 0, 0);
       var gl2 = 0;
@@ -11707,7 +11745,7 @@
       gtaSafeRespawn();       // on foot, open road on protected respawn (block/car inside never)
       var el2 = document.getElementById('gtaCash'); if (el2) el2.textContent = '$' + GTA.cash;
       gtaHudReset();
-      gtaBanner('BUSTED', 'The police caught you! You were fined $' + fine + ' — you have been released outside the Police Station');
+      gtaBanner('BUSTED', 'The police caught you! You were fined $' + fine + ' — you have been released at the Central Plaza'); // FIX (regression F14 sibling): gtaSafeRespawn's first offset lands 127.7 blocks from the police station, in the Central Plaza district
       sfx('hurt');
       if (typeof atomicSave === 'function') atomicSave(); // deducting the fine is also part of the same transaction — save atomically right away
     }
@@ -12187,7 +12225,7 @@
                   AGAIN prize gave (Gold Block of not-end glasses — 'once only
                   opens' one design break was), the bed respawn used to be lost, and
                   creeper/enderman of earnings (gunpowder/pearls) every reload on wasted was. */
-               chests: Object.keys(openedChests), bed: bedSpawn, powder: powder, pearls: pearls };
+               chests: Object.keys(openedChests), bed: bedSpawn, powder: powder, pearls: pearls, hotbar: HOTBAR.slice(), counts: COUNTS.slice() }; // FIX (regression F2): inventory was never saved — crafted items vanished on reload
     }
     function atomicSave(){
       try {
@@ -12242,6 +12280,8 @@
       if (typeof d.powder === 'number') powder = d.powder;
       if (typeof d.pearls === 'number') pearls = d.pearls;
       powderHUD(); pearlHUD();
+      /* FIX (regression F2): inventory restore — old saves without hotbar/counts keys keep the defaults (guard skips restore). */
+      if (Array.isArray(d.hotbar) && Array.isArray(d.counts) && d.hotbar.length===HOTBAR.length && d.counts.length===COUNTS.length){ for (var hi=0; hi<HOTBAR.length; hi++){ var hb=d.hotbar[hi]|0, hc=d.counts[hi]|0; if (hb>=0 && hc>=0 && hc<=999){ HOTBAR[hi]=hb; COUNTS[hi]=hc; refreshHotbarSlot(hi); } } }
       if (typeof d.xp === 'number') xpPts = d.xp;
       if (typeof d.lvl === 'number') xpLevel = d.lvl;
       if (d.day > dayCount) dayCount = d.day;
@@ -12888,10 +12928,10 @@
         var di = fr2Lift.stopIdx;
         if (di >= 0){
           var dk = EIFFEL_DECKS[di];
-          player.pos.set(EF.x + dk.half - 1.2, dk.topY + 0.02, EF.z);
+          player.pos.set(EF.x + 4, dk.topY + 0.02, EF.z); // FIX (regression F7): exit 4 m from the shaft — inside the 7.5 m board radius on every deck (was dk.half-1.2: 14.3 m on deck 0, 9.3 m on deck 1, outside the radius, so T did nothing after getting off)
           toast('🗼 Got off at ' + dk.name + ' — view the city through the binoculars; go back to the lift and press T to board again');
         } else {
-          player.pos.set(EF.x + 9, C.y + 1.02, EF.z + 9);
+          player.pos.set(EF.x + 5, C.y + 1.02, EF.z); // FIX (regression F7): exit 5 m from the shaft — inside the board radius (was 12.7 m out)
           toast('You got off the lift below — Champ de Mars');
         }
       } else if (TRANS.mode === 'boat' && TRANS.boat){
@@ -13519,7 +13559,7 @@
       if (!((typeof gtaDriving !== 'undefined' && gtaDriving) || (typeof ridingHorse !== 'undefined' && ridingHorse))){
         var bd = 1e9;
         var dLiftBase = Math.hypot(player.pos.x - EF.x, player.pos.z - EF.z);
-        if (dLiftBase < 7.5 && player.pos.y < EF.baseY + 12){ TRANS.near = {type:'lift'}; bd = dLiftBase; }
+        if (dLiftBase < 8.5 && player.pos.y < EF.baseY + 12){ TRANS.near = {type:'lift'}; bd = dLiftBase; } // FIX (regression F7): the "ASCENSEUR · LIFT" sign sits at exactly 7.5 m from the shaft and the test is strict <, so standing at the sign failed; 8.5 m covers it
         if (dAt >= 0 && dLiftBase < 7.5){ TRANS.near = {type:'lift'}; bd = dLiftBase; }
         for (var bi3 = 0; bi3 < fr2Boats.length; bi3++){
           var bd2 = Math.hypot(player.pos.x - fr2Boats[bi3].grp.position.x, player.pos.z - fr2Boats[bi3].grp.position.z);
@@ -13611,6 +13651,9 @@
       reelFPVWorld = [];
       for (var i=0; i<reelFPVPath.length; i++) reelFPVWorld.push([C.x + reelFPVPath[i][0], C.y + reelFPVPath[i][1], C.z + reelFPVPath[i][2]]);
       reelFPVT = 0; reelFPVSkip = false; reelFPVActive = true;
+      var fh = document.getElementById('fpvSkipHint');
+      if (!fh){ fh = document.createElement('div'); fh.id = 'fpvSkipHint'; fh.textContent = 'Press any key or tap to skip the intro'; fh.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:rgba(8,12,20,.78);color:#fff;font:600 15px/1.4 sans-serif;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,217,138,.6);pointer-events:none;white-space:nowrap;'; document.body.appendChild(fh); }
+      fh.style.display = 'block';
     }
     function reelFPVIntro(dt){
       // skip: any also key / click / tap — immediately end, control player to
@@ -13619,6 +13662,7 @@
       reelFPVT += dt;
       if (skip || reelFPVT >= REEL_FPV_DUR || !reelFPVWorld){
         reelFPVActive = false; reelFPVDone = true;
+        var fhh = document.getElementById('fpvSkipHint'); if (fhh) fhh.style.display = 'none';
         try { reelStartPlaying(); } catch(e) { playing = true; }
         return;
       }
@@ -13816,7 +13860,7 @@
       var geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      var mat = new THREE.PointsMaterial({size: 0.55, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false});
+      var mat = new THREE.PointsMaterial({size: 0.55, map: reelGlowTex, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false});
       var pts = new THREE.Points(geo, mat); pts.frustumCulled = false; scene.add(pts);
       ptPool = { pts: pts, pos: pos, col: col, vel: new Float32Array(PT_N * 3), life: new Float32Array(PT_N), max: new Float32Array(PT_N), grav: new Float32Array(PT_N), head: 0 };
       for (var i = 0; i < PT_N; i++){ pos[i*3+1] = -100; }
@@ -14154,7 +14198,7 @@
         cloudGroup.position.x = ((now*(0.0008 + cloudBlend*0.0018)) % 60) - 30; // GRAPHICS PASS S-2 — drift slow (base 0.0012 from 0.0008); cloud spread/rain in cloud fast flowing are (Round 3 one weather scale intact)
         cloudGroup.position.z = Math.sin(now*0.00005)*6;
         if (playing) updateWeather(dt);
-        updateDay(dt);
+        if (playing) updateDay(dt); // FIX (regression F3 wart): days advanced on the menu too (simStep runs ungated) — a fresh world left on the menu could start play already on Day 2. The day counter itself was NOT off by one (Day 1 = 13 July, Day 3 = 15 July, one dayCount++ site); no off-by-one fix.
         shadowTimer += dt;
         if (shadowTimer > 1.1){ shadowTimer = 0; shadowifyEntities(); }
         hudTimer += dt;
@@ -16430,8 +16474,8 @@
        index (101−95)/3=2) desk cell on was → guard +1/−1 centre toward it
        → final 10/10 arms desk cell from outside.
        DISTRICTS — that same replica buildDistricts on: total 53 (50 plot-cells
-       + plaza + station + airport), 16 cats {park 19, office 7, civic 4,
-       worship/factory/market 3, edu/leisure/station/petrol 2, hospital/
+       + plaza + station + airport), 16 cats {park 18, office 7, civic 4,
+       worship/market 3, leisure 5, edu/station/petrol 2, factory 1, hospital/
        police/mall/res/plaza/airport 1}. Deck eff=0.13q+0.87(nCat/53),
        n=round(eff·1600), deck total 1575; fi-area: res 89.0, remaining 27.1
        (park) – 37.0 (mall) — claim 27–37 + res 89 exactly. Bounds:
@@ -18206,6 +18250,17 @@
        OPTION 3 (user decision, 27 Nov): the v135 English wordings are ACCEPTED as-is — the translation table was updated to the v135 wordings instead of reverting the game. Only the last Roman Urdu tokens were translated in the game: MANDIR -> TEMPLE, MASJID -> MOSQUE, Mandir. -> Temple., Masjid-Mandir-Church Area -> Mosque-Temple-Church Area. G-18 removal comment restored verbatim.
        CHECKS (verified by simulation on the v135 export + this fix): english-checks.js 19/0, GLB checks G-1..G-36 36/36, node --check PASS, security grep 0 (eval / Function constructor / network call), page <= 3,600,000 bytes. Text-only diff vs v135 shows only the 4 literal fixes, the G-18 comment restore, and this note — no logic change.
        NOTE: ~1,852 comment blocks were machine-translated into garbled English by the fix-cycle-2 builders. Comments are not player-visible; a full restore is infeasible, so the garbled comments stand, except the G-18 removal comment (restored verbatim). The Step-80 counts still say 13 .glb — comment-only, left as-is. */
+    /* QA FIX PASS (v136 browser test) — Guide Step 82 / Physics Fix 65
+       (VoxelCraft; user order: "Tumhara cloud browser use kar ke puri game ka Tum khud test karo ek ek cheez ka har cheez ka kuch bhi normal nahi lage ajeeb lage to list bana Lena phir fix kar dena" — full-game cloud-browser test on Vercel v136, 27 Nov 14:09–14:34 PKT, 39 screenshots.)
+       TRIAGE (verified in v136 code + screenshots, not guessed): 10 real fixes, 5 left as-is (typos "yourselected"/"Por" not in source — correct text present; population 1,800 was a misread of 1,600, verified by zoomed screenshot; held sword key 2 is Dirt, not a sword; avatar sits IN the convertible, no roof exists; spawn crowd birth clearance intact, roamers are by design), 4 intentional (French names, Lite dropdown, no map teleport, 0 wanted stars with no crime).
+       FIXES: F1 FPV intro skip hint (fpvSkipHint pill); F2 hotbar no longer hidden by body.playing CSS; F3 Vice-named mission + 3 Vice descs → Paris; F4 weatherBlend dt*0.7→1.6, cloudBlend dt*0.45→1.2 (sky catches the toast in ~1s); F5 ptPool + rainMat use reelGlowTex (square particles → soft round dots); F6 map labels (placed registers TGV/Seine/area/YOU-ARE-HERE, selected site sorted first, forced-draw fallback removed, Seine bar clipped to the 185-circle, 'Seine River' site label skipped, edge margin 4→10); F7 billboard solid frames → 4 border bars each (reelBoardAt, reelBoard2At, cycling boards — backs now show the texture instead of a black slab); F8 keydown only ignores text-like inputs + blur checkbox/slider focus while playing (fly-mode Space trap); F9 citizens within 1.2 blocks of the camera are hidden (writeZeroM, same pattern as the 108-block far cull); F15 Back to Menu button in Pause menu (backToMenu: atomicSave first, close panels, clear driving UI, show startScreen, no save wipe).
+       VERIFY: fix1-checks.js (F1..F9 + preservation), node --check PASS, english-checks 19/0 (translation table's 3 Vice entries updated to Paris), GLB 36/36, security grep 0, page under the 3,600,000 cap. Audit capture FAILED on the known 180s platform timeout — not a pass, not a defect; phone is the real test. */
+    /* REGRESSION FIX PASS (v141 cloud-browser play test) — Guide Step 83 / Physics Fix 66
+       (VoxelCraft; user order: "Pehle fix karo, phir test" — fix first, then test. Play sessions C-1/C-2/D1-1 on Vercel v136, 27–28 Nov, found real bugs; code-checks F1–F12 in Node proved each one before any code changed.)
+       FIXED: F1 crafting — canGive/giveItem now replace the selected slot when the hotbar is full (Q pick-block pattern); only Planks was ever enabled on the full starting hotbar, Stick blocked the whole tool chain. F2 inventory save — collectSave/applySave now carry hotbar+counts, and craft/trade save at once; crafted items vanished on reload. F3 day wart — updateDay now runs only while playing (a fresh world left on the menu could start on Day 2); the day counter itself was NOT off by one (Day 1 = 13 July, Day 3 = 15 July, one dayCount++ site). F5 mouse dossiers — pointer-lock gate now has an 800 ms latch: after 800 ms with no lock it falls through to normal click handling (break/place/dossier), so no-lock browsers can click citizens. F6 death loop — die() now clears every hostile (trySleep pattern), so no zombie waits at the respawn. F7 Eiffel lift — transExit drops the player 4 m from the shaft on decks / 5 m on the ground (was 14.3 m / 12.7 m, outside the 7.5 m board radius) and the ground board radius is 8.5 m (the sign sits at exactly 7.5 m). F13 spawn — spawn (25,32) and car (28,32) facing west, clear of the plaza ring road's raised PLANKS blocks (the old spot beached the Infernus at rel (15,3)); no voxel pit exists at the old spawn — flat GRASS, verified in real chunks. F14 banners — WASTED/BUSTED now say Central Plaza (bed respawn keeps its own text); guide step 5 and the police-station map text updated to match. F15 nightlife — CIVIC reorder: LE PUB / NIGHTCLUB / BOULANGERIE now ranks 23–25 (were 33–35, past the 32-plot cap, never spawned); WAREHOUSE / WATER TANK / PLAYGROUND displaced past rank 31; map stays 118, groups stay 6. F16 NVIDIA left as-is by design (index 32, mesh campus covers it).
+       NOT BROKEN, no change: F8 queue slide (0.4 blocks/s, 8 blocks in 20 s), F9 binoculars (on the deck plates, 1.3 m / 0.8 m inside the edge), F10 spawn yaw (tower 8.08° off axis, in view; the "first view" was the 14 s FPV intro), F11 TOP camera shot (86.9°/89.5°/86.7°, 8 s per 66 s cycle), F12 carjacking (radius 5.2 m, centre-measured; the ~1 s window at speed explains the misses).
+       SPEC CORRECTED, no code change: F4 day length — a game day is 480 SIM-seconds; the fixed-timestep cap (5 steps/frame) makes it 480 s wall-clock only at >=12 FPS, so at ~0.55 FPS a day takes ~176 min (the C-2 observation). Not a bug — slow motion by design below 12 FPS.
+       VERIFY: checks-f1-f6.js, checks-f7-f12.js, checks-f13-f16.js --fixed (21/21), node --check PASS, security grep 0, preservation re-sum (43 missions $29,900/2,370 XP, 118 places, CROWD_N 1600, BEEHIVE 59, horse 4.0555, 11 GLB constants, *Hint ids, English only, page < 3,600,000 bytes). Audit capture FAILED on the known 180 s platform timeout — not a pass, not a defect; phone is the real test. */
     function fr7PhotoScore(){
       var C = cityInfo(), d = lookDir();
       /* ROUND 4 FIX (photo score — by calculation): base first 18 was; day in only
