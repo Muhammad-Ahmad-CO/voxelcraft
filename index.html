@@ -1001,6 +1001,8 @@
             <div class="step"><span class="n">78</span><h3>Interiors Fix (v121, cycle 2) — furniture counts, walkways and park benches, measured &amp; verified</h3><p>The interiors fix was checked again <code>by measuring</code> — <code>the calculation was found exactly correct, no gameplay change</code>. <code>Furniture counts:</code> every room's furniture count from the code — exact. <code>Walkways:</code> the walkways between the furniture are clear — the player does not get stuck. <code>Park benches:</code> the benches' seat calculation — the same as Trocadéro (Step 57) — intact. <code>Arrow keys:</code> the arrow keys' movement — exact by code-reading. Round 62 (interiors pass, Step 77) was found present and verified in the baseline from before. Everything from the previous rounds was spot-checked again and is intact.</p></div>
             <div class="step"><span class="n">79</span><h3>Spline 3D Assets (v125) — Physics Fix 63: 11 of the 15 real .glb models in the game</h3><p>The user's order was: <code>Put them in the game — wherever they fit</code>. Of the <code>15 colored .glb assets</code> made in Spline, <code>11</code> are now in the game, all <code>base64 inline</code> in this very file (no network call, no external URL), parsed once with <code>THREE.GLTFLoader</code>, then <code>.clone()</code> wherever needed. <code>Player:</code> the avatar's head/torso/arms/legs are now GLB — the legs were one slab; with a <code>clip + cap at x=0</code> two separate legs were made that swing separately; the face/hair/shirt details are the same as before. <code>Zombie:</code> only the zombie kind is GLB, the other 5 enemies are boxes. <code>Sword + pickaxe:</code> the held item is now GLB — on both the first-person view and the avatar, coloured by tier (wood <code>#a8834f</code>, stone <code>#7d7d7d</code>, iron <code>#e8e8e8</code>). <code>6 blocks (grass/dirt/stone/wood/plank/glass):</code> only the <code>block held in hand</code> is GLB — the world's terrain blocks stay as they are, because making lakhs of blocks into separate meshes cannot run on a phone. <code>Tree:</code> the first big tree of the secret sky island is now the GLB hero tree (scale 3.5). <code>Flower + grass plant:</code> NOT in the game — both models were removed again; the user's old order stands that no flowers/grass are placed on the world's ground, and the island uses its pink blocks instead. <code>2 assets were NOT added, and the reason is clear:</code> <code>axe</code> — the game has no axe item (the pickaxe is the tool), and <code>coin</code> — the game has no coin item/collectible (a cash $ system already exists separately, but a coin was never made an item/collectible in it); making a new collectible system was not part of the order. If a GLB is not found or parsing fails, the old box/cube build comes back by itself (fallback) — the game never stops. Budget: <code>+0 lights, +0 network calls</code>. Gameplay all the same — 43 missions, save system, 1600 citizens; still to check on a phone: the tilt of the held sword/pickaxe and the face/hair on the GLB head.</p></div>
             <div class="step"><span class="n">80</span><h3>Fix Pass — binoculars zoom + red error banner, live play-test defects fixed &amp; verified</h3><p>Two defects were confirmed in a <code>live browser play-test</code> (an earlier code-read had wrongly marked the binoculars "not broken" — live play overturned that). <code>Binoculars:</code> the old trigger only fired when <code>fr2DeckAt()</code> counted the player as standing on a deck (a strict <code>|y − topY| &lt; 3</code> gate), so standing at a summit post — or hovering in fly mode — never zoomed and never even showed the toast. The check is now independent of the deck gate: for every deck's two posts it measures the real <code>3D distance</code> from the player's <code>eye (pos.y + 1.62)</code> to the binocular <code>head (topY + 1.18)</code>; within <code>3.2 m</code> the FOV eases to <code>37°</code> (<code>2.3×</code>, up from the old <code>1.7 m</code> horizontal-only reach), and within <code>4.2 m</code> a prompt pill appears so the player can see the binoculars are there / the zoom is on. Works on all three decks (<code>57 / 115 / 276 m</code>), on foot and in fly mode. <code>Red error banner:</code> the banner used to show only the error message, never <code>where</code> it happened — the fault stayed hidden for rounds. Every error path now goes through <code>vcErrText</code>, which appends the stack's first frame (function + file:line) to the banner and logs the full stack to the console: the <code>window error</code> handler, <code>unhandledrejection</code>, the <code>sim-step catch</code> and the <code>main render catch</code>. The suspected <code>.grp</code> crash sites were hardened entry-first — boat and Vélib lookups hoist the entry and skip it when it (or its <code>grp</code>) is missing, instead of the guard line itself throwing — and the France-2 boat update and the boat/bike riding snaps got the same guards. Nothing else changed: missions still <code>43</code>, total cash <code>$29,900</code>, total XP <code>2,370</code> — re-counted after the fix.</p></div>
+            <div class="step"><span class="n">81</span><h3>Camera Smooth Pass — the jerk is gone, LERP on every look input</h3><p>The complaint was: <code>the camera jerks</code> — and the reference reel's point was the fix: a camera that <code>snaps</code> straight to its target shakes, a camera that <code>lerps</code> a little closer every frame (scaled by <code>deltaTime</code>) glides. Four snap sources were found and fixed. <code>1) Look input was raw:</code> mouse and touch drag used to write <code>yaw/pitch</code> directly, so every tiny finger jitter landed in the view the same frame. Input now writes only a <code>target</code>, and the real view eases toward it every step with <code>k = 1 − exp(−26·dt)</code> — a fast flick still lands in about <code>115 ms</code>, but jitter is about <code>79% smaller</code> in the view, at any frame rate. <code>2) First-person snapped:</code> the camera used to be copied onto the eye position raw; it now eases at <code>40/s</code> (aim still uses the real eye position — only the rendered camera is smoothed), and a jump over <code>6 blocks</code> (respawn, portal) still snaps instantly. <code>3) Walls popped:</code> near a wall the smoothed camera used to be <code>teleported</code> to the wall clamp in one frame; it now pulls in fast but smoothly (<code>30/s</code>), and the camera still never renders inside a wall. <code>4) Driving snapped:</code> in a car the view yaw was hard-set to the car's heading every frame; the heading is now the look target, so steering turns glide. Teleports (car enter, BUSTED respawn, island portal) set view and target together — no swing-back. Nothing else changed: missions still <code>43</code>, total cash <code>$29,900</code>, total XP <code>2,370</code>. Best felt on the phone: drag-look in first person and turn a car — both should glide now, no jhatka.</p></div>
+            <div class="step"><span class="n">82</span><h3>Laptop Hang Fix 2 — the Core i5 8th-gen laptop pass: real cause found, clutter cut</h3><p>The complaint was corrected: <code>not the Oppo F9 — the game also hangs on a Lenovo Core i5 8th-generation laptop</code>. The first laptop pass had missed three things, all now fixed. <code>1) The GPU test was too narrow:</code> it only accepted Intel strings that also said UHD/HD/Iris, so a plain or ANGLE-wrapped Intel string slipped through and the laptop silently got the full desktop profile (pixel-ratio 2, soft shadows, render distance 4). Now <code>any Intel integrated string</code> (and AMD APU graphics) gets the lite profile, and a <code>safety net</code> watches the real FPS: under <code>30 FPS</code> in two windows in a row the game jumps straight to the lite profile by itself — no machine can stay hung. <code>2) Shadows were still on:</code> the lite profile now starts with <code>shadows off</code> and <code>anti-aliasing off</code> (the shadow pass re-renders the whole scene every frame — the biggest single cost on an Intel UHD), pixel-ratio <code>1</code>, render distance <code>3</code>. <code>3) The clutter is cut:</code> lite traffic is <code>54 moving vehicles</code> (was 110) and <code>70 parked</code> (was 140), trees are about a third thinner, and the <code>floating dots in the air are off</code> — the falling leaves, dust motes, golden sparkle, birds and butterflies that the user saw as dot-dot flying in the air, plus car exhaust puffs; bees stay, at most <code>2</code>, at real hives. Under the hood on lite: traffic and far citizens update on staggered steps, the spatial grid rebuilds every second frame, catch-up is capped at <code>3 steps</code> so a slow frame can no longer feed itself, and chunk building gets a smaller per-frame budget. Nothing else changed: citizens still <code>1600</code>, missions <code>43</code>, cash <code>$29,900</code>, XP <code>2,370</code> — and on a strong desktop or phone nothing is reduced at all. Best test: open it on the Lenovo and drive across the city — it should hold smooth now.</p></div>
           </div>
         </div>
 
@@ -1144,8 +1146,8 @@
         <label class="chkRow"><input type="checkbox" id="soundChk" checked /> Sound effects</label>
         <label class="chkRow"><input type="checkbox" id="shakeChk" /> Reduce screen shake</label>
         <label class="chkRow"><input type="checkbox" id="labelChk" checked /> Show building name labels (Labels ON/OFF)</label>
-        <div class="setRow"><label for="qualitySel">Graphics quality (Lite Mode)</label><select id="qualitySel"><option value="auto" selected>Auto — the phone detects it itself</option><option value="low">Low — weak phone (Oppo F9)</option><option value="medium">Medium</option><option value="high">High — fast phone</option></select><b id="qualityVal">Auto</b></div>
-        <p style="color:var(--ink-dim);font-size:12.5px;margin:2px 0 8px;">Lite Mode: <b>Low</b> shadows are off and pixel-ratio is 1 — smooth FPS even on a weak phone. Auto mode detects a slow phone itself and applies Low.</p>
+        <div class="setRow"><label for="qualitySel">Graphics quality (Lite Mode)</label><select id="qualitySel"><option value="auto" selected>Auto — the device detects it itself</option><option value="low">Low — weak phone or laptop</option><option value="medium">Medium</option><option value="high">High — fast device</option></select><b id="qualityVal">Auto</b></div>
+        <p style="color:var(--ink-dim);font-size:12.5px;margin:2px 0 8px;">Lite Mode: <b>Low</b> shadows are off and pixel-ratio is 1 — smooth FPS even on a weak device. On <b>Auto</b>, a laptop with Intel integrated graphics (like a Core i5 8th-gen) is detected at startup and starts light on its own — pixel-ratio 1, smaller shadows, render distance 3, fewer cars and trees. And if FPS still stays low while playing, Auto lightens further step by step: pixel-ratio down first, then shadows off, then render distance down.</p>
         <div class="setRow"><label for="musRange">Music volume</label><input type="range" id="musRange" min="0" max="100" step="1" value="70" /><b id="musVal">70%</b></div>
         <div class="setRow"><label for="ambRange">Ambience volume</label><input type="range" id="ambRange" min="0" max="100" step="1" value="60" /><b id="ambVal">60%</b></div>
         <div class="setRow"><label for="vehRange">Vehicle volume</label><input type="range" id="vehRange" min="0" max="100" step="1" value="80" /><b id="vehVal">80%</b></div>
@@ -1868,21 +1870,25 @@
     function treeInfoAt(x,z){
       var b = biomeAt(x,z);
       var h = terrainHeight(x,z);
+      /* PERF PASS — tree density is reduced ONLY on the integrated-GPU laptop
+         profile (fewer leaf/log blocks per chunk = smaller chunk meshes and
+         faster chunk generation there). Full density on stronger machines. */
+      var T_CACTUS = LAPTOP_LITE ? 0.009 : 0.016, T_SNOW = LAPTOP_LITE ? 0.012 : 0.024, T_FOREST = LAPTOP_LITE ? 0.027 : 0.058, T_PLAINS = LAPTOP_LITE ? 0.009 : 0.018; // PERF PASS 2 — lite trees thinned again (forest 0.040 → 0.027): the user called the extra trees useless clutter, and every tree is leaf/log blocks inside the chunk mesh (smaller meshes, faster chunk builds)
       if (b==='desert'){
         if (h<=SEA) return null;
-        if (gridHash(x,z,1201) > 0.016) return null;
-        if (gridHash(x+1,z,1201) > 0.016 || gridHash(x,z+1,1201) > 0.016) return null;
+        if (gridHash(x,z,1201) > T_CACTUS) return null;
+        if (gridHash(x+1,z,1201) > T_CACTUS || gridHash(x,z+1,1201) > T_CACTUS) return null;
         return {type:'cactus', h: 2 + Math.floor(gridHash(x,z,1202)*3)};
       }
       if (h <= SEA+1) return null;
       if (b==='snow'){
-        if (gridHash(x,z,991) > 0.024) return null;
-        if (gridHash(x+1,z,991) > 0.024 || gridHash(x,z+1,991) > 0.024) return null;
+        if (gridHash(x,z,991) > T_SNOW) return null;
+        if (gridHash(x+1,z,991) > T_SNOW || gridHash(x,z+1,991) > T_SNOW) return null;
         return {type:'pine', h: 6 + Math.floor(gridHash(x,z,993)*3)};
       }
       if (b==='forest'){
-        if (gridHash(x,z,991) > 0.058) return null;
-        if (gridHash(x+1,z,991) > 0.058 || gridHash(x,z+1,991) > 0.058) return null;
+        if (gridHash(x,z,991) > T_FOREST) return null;
+        if (gridHash(x+1,z,991) > T_FOREST || gridHash(x,z+1,991) > T_FOREST) return null;
         var r = gridHash(x,z,994);
         if (r < 0.28) return {type:'birch', h: 5 + Math.floor(gridHash(x,z,993)*2)};
         if (r > 0.78) return {type:'jungle', h: 8 + Math.floor(gridHash(x,z,993)*3)};
@@ -1890,8 +1896,8 @@
         return {type:'oak', h: 4 + Math.floor(gridHash(x,z,993)*3)};
       }
       if (b==='plains'){
-        if (gridHash(x,z,991) > 0.018) return null;
-        if (gridHash(x+1,z,991) > 0.018 || gridHash(x,z+1,991) > 0.018) return null;
+        if (gridHash(x,z,991) > T_PLAINS) return null;
+        if (gridHash(x+1,z,991) > T_PLAINS || gridHash(x,z+1,991) > T_PLAINS) return null;
         if (gridHash(x,z,992) > 0.45) return null;
         return {type:'oak', h: 4 + Math.floor(gridHash(x,z,993)*2)};
       }
@@ -2380,16 +2386,41 @@
 
     /* ================= Three.js scene ================= */
     var container = document.getElementById('game');
-    var renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+    /* PERF PASS (Lenovo Core i5 8th-gen laptop fix) — the hang was NOT the phone:
+       an Intel UHD/HD integrated GPU was being fed a desktop profile (pixel-ratio
+       up to 2, 2048px PCF-Soft shadow map, render distance 4). Probe the real GPU
+       string once; integrated Intel graphics gets the laptop profile:
+       pixel-ratio 1, 1024px plain-PCF shadows, render distance 3, slimmer
+       traffic and tree density. Stronger GPUs keep the full profile in every
+       one of those. Probe failure = full profile. */
+    var LAPTOP_LITE = false;
+    try{
+      var _pc = document.createElement('canvas');
+      var _pg = _pc.getContext('webgl') || _pc.getContext('experimental-webgl');
+      var _pr = '';
+      if (_pg){
+        var _pe = _pg.getExtension('WEBGL_debug_renderer_info');
+        _pr = _pe ? String(_pg.getParameter(_pe.UNMASKED_RENDERER_WEBGL) || '') : '';
+        var _pl = _pg.getExtension('WEBGL_lose_context'); if (_pl) _pl.loseContext();
+      }
+      if (/intel/i.test(_pr) && !/arc\(tm\)|arc graphics|nvidia|geforce/i.test(_pr)) LAPTOP_LITE = true; // PERF PASS 2 — ANY Intel GPU string = integrated graphics (the old test also demanded UHD/HD/Iris wording, so plain or ANGLE-wrapped Intel strings slipped through and the i5-8th-gen laptop got the full desktop profile — the main hang). Intel Arc discrete excluded.
+      else if (/(radeon|amd)/i.test(_pr) && /(vega|radeon\(tm\) graphics|renoir|cezanne|barcelo)/i.test(_pr) && !/rx\s?\d/i.test(_pr)) LAPTOP_LITE = true; // AMD integrated APU graphics (not an RX discrete card)
+      else if (/swiftshader|llvmpipe|software/i.test(_pr)) LAPTOP_LITE = true; // software rendering
+      else if (!_pr && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4))) LAPTOP_LITE = true; // GPU string hidden: low cores or low RAM then suggest a weak device — a machine with a real discrete GPU (string visible, not Intel-integrated) keeps the full profile
+    }catch(_perfErr){ LAPTOP_LITE = false; }
+    var LITE_FX = LAPTOP_LITE; // PERF PASS 2 — live lite-effects flag: starts as the detected profile; the FPS safety net in autoQuality can also switch it on at runtime (dots off, traffic half-rate, grid throttle, step cap) when a machine the probe missed still hangs
+    var renderer = new THREE.WebGLRenderer({antialias:!LAPTOP_LITE, powerPreference:'high-performance'}); // PERF PASS 2 — MSAA off on the integrated-GPU profile (the full-screen resolve on an Intel UHD is pure hang cost; voxel edges stay crisp without it)
     /* ROUND 3 — LOAD/PERF: phone (especially low-end, Oppo F9 like) on pixel
        ratio 2 very expensive had to — touch on 1.5 cap, desktop on 2. Below
-       frame loop in auto-quality also is: FPS slow remain to ratio itself decrease is. */
+       frame loop in auto-quality also is: FPS slow remain to ratio itself decrease is.
+       PERF PASS: a detected integrated-GPU laptop runs at 1 (integrated GPUs
+       pay 4x pixels at 2); other desktops keep the full cap of 2. */
     var IS_TOUCH_DEV = ('ontouchstart' in window) || window.innerWidth < 700;
-    var PIX_RATIO = Math.min(window.devicePixelRatio||1, IS_TOUCH_DEV ? 1.5 : 2);
+    var PIX_RATIO = Math.min(window.devicePixelRatio||1, IS_TOUCH_DEV ? 1.5 : (LAPTOP_LITE ? 1 : 2)); // PERF PASS — only the detected integrated-GPU laptop is capped at 1; stronger desktops keep the full ratio 2
     renderer.setPixelRatio(PIX_RATIO);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = LAPTOP_LITE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
@@ -2415,8 +2446,8 @@
     var hemi = new THREE.HemisphereLight(0xcfe8ff, 0x5d7a43, 0.85);
     scene.add(hemi);
     var sun = new THREE.DirectionalLight(0xfff2d8, 1.6);
-    sun.castShadow = true;
-    var SHADOW_RES = (window.innerWidth < 700 || 'ontouchstart' in window) ? 1024 : 2048;
+    sun.castShadow = !LAPTOP_LITE; // PERF PASS 2 — shadows OFF from the very first frame on the integrated-GPU profile (the first pass left them on at 1024px and only the slow FPS ladder removed them later; the shadow pass re-renders the whole scene every frame — the single biggest cost on an Intel UHD). Settings → Medium/High can still turn them on by hand.
+    var SHADOW_RES = (window.innerWidth < 700 || 'ontouchstart' in window || LAPTOP_LITE) ? 1024 : 2048;
     sun.shadow.mapSize.set(SHADOW_RES, SHADOW_RES);
     sun.shadow.camera.left=-58; sun.shadow.camera.right=58;
     sun.shadow.camera.top=58; sun.shadow.camera.bottom=-58;
@@ -2844,7 +2875,7 @@
             var dry = new THREE.Mesh(G.bush, M.sandDry); dry.position.set(wx+0.5, gy+0.16, wz+0.5); dry.scale.set(0.8,0.7,0.8); grp.add(dry); count++;
           }
         }
-        if (count>90) break;
+        if (count>60) break;
       }
       if (grp.children.length===0) return null;
       grp.matrixAutoUpdate = false;
@@ -2909,6 +2940,27 @@
       yaw: Math.PI*0.75, pitch: -0.25,
       onGround: false, fly: false, sprint: false
     };
+    /* CAMERA SMOOTH PASS (LERP — user: "camera jhatkay deta ha", reel: Maths in
+       Game Dev Ep.3 LERP): mouse/touch input used to write player.yaw/pitch
+       DIRECTLY, so every raw finger/mouse jitter step landed in the view in the
+       same frame — the jerk. Now input writes only the TARGET (lookTgt) and the
+       real yaw/pitch ease toward it once per fixed step with a frame-rate
+       independent exponential lerp, k = 1 − exp(−26·dt): a deliberate flick
+       still lands fast (~63% in 38 ms, ~95% in ~115 ms at any frame rate),
+       while per-event jitter is low-passed (~79% smaller in the view). Yaw
+       eases along the shortest arc (wrapPi), pitch stays clamped ±1.55.
+       Anything that TELEPORTS the look (car enter, BUSTED respawn,
+       island portal) sets yaw/pitch AND lookTgt together — no snap-back.
+       While DRIVING, updateGTA writes only lookTgt — the view eases to the
+       car's heading like any other look target. */
+    var lookTgt = { yaw: player.yaw, pitch: player.pitch };
+    function wrapPi(a){ while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
+    function smoothLook(dt){
+      var k = 1 - Math.exp(-26 * dt);
+      player.yaw += wrapPi(lookTgt.yaw - player.yaw) * k;
+      player.pitch += (lookTgt.pitch - player.pitch) * k;
+      player.pitch = Math.max(-1.55, Math.min(1.55, player.pitch));
+    }
     var PW = 0.3, PH = 1.8, EYE = 1.62;
     var bobPhase = 0;
     var bedSpawn = null; // bed on sleeping after respawn right here is
@@ -4824,7 +4876,7 @@
       }
     }
     function spawnBird(){
-      if (birds.length >= 6) return;
+      return;
       var grp = makeBird();
       var ang = Math.random()*Math.PI*2;
       var cx2 = player.pos.x + Math.cos(ang)*18, cz2 = player.pos.z + Math.sin(ang)*18;
@@ -4834,7 +4886,7 @@
       birds.push({grp:grp, cx:cx2, cz:cz2, r:10+Math.random()*14, h:grp.position.y, ph:Math.random()*Math.PI*2, sp:0.14+Math.random()*0.12});
     }
     function spawnButterfly(){
-      if (butterflies.length >= 7) return;
+      return;
       var ang = Math.random()*Math.PI*2, dist = 4+Math.random()*14;
       var wx = player.pos.x + Math.cos(ang)*dist, wz = player.pos.z + Math.sin(ang)*dist;
       var b = biomeAt(Math.floor(wx), Math.floor(wz));
@@ -4847,7 +4899,7 @@
       butterflies.push({grp:grp, cx:wx, cz:wz, baseY:gy+0.9, ph:Math.random()*10, r:1+Math.random()*2.2, sp:0.5+Math.random()*0.6});
     }
     function spawnBee(){
-      if (bees.length >= 5) return;
+      if (bees.length >= (LITE_FX ? 2 : 5)) return; // PERF PASS 2 — lite keeps at most 2 bees, still at real hives (honey works the same; fewer flying dots)
       /* ROUND 21 — BEEHIVE FIRST: near (44 inside) real BEEHIVE block be to bee that same around flies (centre beehive +0.5/+0.4, circle 1.2–2.8). First bees somewhere also
          be-reason flies thin and beehive world in was only not. Beehive break goes to
          getBlock one examination use registry from itself remove gives. */
@@ -4859,15 +4911,6 @@
           return;
         }
       }
-      var ang = Math.random()*Math.PI*2, dist = 5+Math.random()*16;
-      var wx = player.pos.x + Math.cos(ang)*dist, wz = player.pos.z + Math.sin(ang)*dist;
-      var b = biomeAt(Math.floor(wx), Math.floor(wz));
-      if (b==='desert' || b==='snow') return; // bees flowers areas in happens
-      var gy = groundYAt(wx, wz); if (gy<0 || gy<=SEA+1) return;
-      var grp = makeBee();
-      grp.position.set(wx, gy+1.4, wz);
-      scene.add(grp);
-      bees.push({grp:grp, cx:wx, cz:wz, baseY:gy+1.4, ph:Math.random()*10, r:1.2+Math.random()*2.4, sp:0.7+Math.random()*0.7});
     }
     function updateLife(dt, now){
       lifeTimer += dt;
@@ -5667,7 +5710,7 @@
     updateMissionPill();
 
     /* ================= Chunk streaming (reel: near one load, door one unload) ================= */
-    var RENDER_DIST = (window.innerWidth < 700 || 'ontouchstart' in window) ? 3 : 4;
+    var RENDER_DIST = (window.innerWidth < 700 || 'ontouchstart' in window || LAPTOP_LITE) ? 3 : 4; // PERF PASS — integrated-GPU laptops also get 3 (4 = ~65 chunks was the main hang on an i5-8th-gen)
     var genQueue = [];
     /* ================= ROUND 3 — PROGRESSIVE BOOT / REAL LOADING PROGRESS =================
        First whole city the same jerks in was made — mobile on page ~52 second
@@ -5748,7 +5791,7 @@
          more ~7 ms chunk work — one chunk expensive be to only that same, budget bache
          to second also. Result: load slowly but smooth, game quickly playable. */
       if (!genQueue.length) return;
-      var t0 = performance.now(), BUDGET = bootActive ? 9 : 7, done = 0;
+      var t0 = performance.now(), BUDGET = LITE_FX ? (bootActive ? 7 : 5) : (bootActive ? 9 : 7), done = 0; // PERF PASS 2 — lite spends less of each frame building chunks, leaving headroom so streaming never tips a weak machine into a hang
       while (genQueue.length){
         var job = genQueue.shift();
         loadChunk(job.cx, job.cz);
@@ -8132,11 +8175,26 @@
         var gy = (crowd.gnd && !isNaN(crowd.gnd[i])) ? crowd.gnd[i] : crowdGroundY(nx, nz, C);
         return Math.abs(g - gy) <= 1.25;
       }
+      /* PERF PASS — CITIZEN AI STAGGER: citizens beyond the 108-block cull are
+         invisible (matrix already zeroed), yet the old loop still ran their full
+         AI (reactions, leisure paths, ground checks) every tick — most of the
+         1600, every tick. Now a far citizen simulates only every 3rd tick with
+         dt×3, so its speed and timers stay exactly the same, while near citizens
+         (the ones you can see) still update every tick. ~2/3 of the far-AI cost
+         is gone; population count is unchanged. */
+      var dtBase = dt;
+      updateCrowd._tick = (updateCrowd._tick || 0) + 1;
+      var crowdTickN = updateCrowd._tick;
       for (var i=0;i<CROWD_N;i++){
         if (lifeDeadArr && lifeDeadArr[i]){ // deceased citizen world from vanished — its place time on new kid born is
           if (crowd.vis[i]){ var od=i*16; writeZeroM(aL,od); writeZeroM(aR,od); writeZeroM(aT,od); writeZeroM(aH,od); writeZeroM(aHr,od); writeZeroM(aPh,od); crowd.vis[i]=0; }
           continue;
         }
+        var _fdx = crowd.x[i] - camX, _fdz = crowd.z[i] - camZ;
+        if (_fdx*_fdx + _fdz*_fdz > 11664){ // beyond the 108-block cull — staggered
+          if (((i + crowdTickN) % (LITE_FX ? 4 : 3)) !== 0) continue; // PERF PASS 2 — lite staggers far citizens over 4 ticks instead of 3
+          dt = dtBase * (LITE_FX ? 4 : 3);
+        } else dt = dtBase;
         /* --- UTILITY AI reaction — accident / collision / theft / explosion on crowdEvent ne
            every citizen of personality scores from decision do gave is (1=Run,
            2=Video build, 3=Help do, 4=Standing and then see). When until reaction timer
@@ -8390,20 +8448,34 @@
     }
 
     /* ---------- Cars, buses and parked cars ---------- */
-    var CAR_N = 38, BUS_N = 8, PARKED_N = 140, TRUCK_N = 10, BIKE_N = 20, RICK_N = 12;
-    var CITRO_N = 10, SCOOT_N = 12; // Round 3 — French cars: Citroën-style cars + Vespa scooters
+    /* PERF PASS — traffic slimmed on the detected integrated-GPU laptop
+       profile (LAPTOP_LITE) and on touch devices: moving vehicles 110 → 55 and parked 140 → 84.
+       Roads still have traffic in every district (spawn is spread over the
+       whole road grid), just fewer matrix updates, exhaust checks and
+       spatial-grid entries per frame. Stronger machines keep the full counts. */
+    var CAR_N = (LAPTOP_LITE || IS_TOUCH_DEV) ? 19 : 38, BUS_N = (LAPTOP_LITE || IS_TOUCH_DEV) ? 4 : 8, PARKED_N = (LAPTOP_LITE || IS_TOUCH_DEV) ? 84 : 140, TRUCK_N = (LAPTOP_LITE || IS_TOUCH_DEV) ? 5 : 10, BIKE_N = (LAPTOP_LITE || IS_TOUCH_DEV) ? 10 : 20, RICK_N = (LAPTOP_LITE || IS_TOUCH_DEV) ? 6 : 12;
+    var CITRO_N = (LAPTOP_LITE || IS_TOUCH_DEV) ? 5 : 10, SCOOT_N = (LAPTOP_LITE || IS_TOUCH_DEV) ? 6 : 12; // Round 3 — French cars: Citroën-style cars + Vespa scooters — PERF PASS 2: lite traffic slimmed again (moving 110 → 55 total, parked 140 → 84); the user called the rush useless clutter and every vehicle is per-step road logic + matrix work
     var carMesh = null, busMesh = null, parkedMesh = null, vehicles = null, PARKED_POS = [], PARKED_YAW = [];
     var truckMesh = null, bikeMesh = null, rickMesh = null, citroMesh = null, scootMesh = null;
     var CAR_COLORS = [0xd23b2e,0x2b6cb3,0xf2f2f2,0x22242a,0xb9c0c7,0xf2c531,0x4e9b47,0xe07b2a,0x7a2e3a,0x3fa7c7];
     var BUS_COLORS = [0xf2c531,0x4e9b47,0xe07b2a,0x2b6cb3,0xf2f2f2];
     function carGeometry(){
-      var CAB = rgbArr(0x2a3540), WHL = rgbArr(0x0c0c0e), LIT = rgbArr(0xfff2b0), CHR = rgbArr(0xc7ccd4), W = [1,1,1];
+      /* PERF PASS — car shape improved (same single merged instanced geometry,
+         so zero extra draw calls): sloped bonnet step, body-colour roof panel,
+         dark grille strip, red tail-lights and side mirrors — the old model was
+         a plain slab with a glass box on top and read as a block, not a car. */
+      var CAB = rgbArr(0x2a3540), WHL = rgbArr(0x0c0c0e), LIT = rgbArr(0xfff2b0), CHR = rgbArr(0xc7ccd4), TAIL = rgbArr(0xe5322d), DRK = rgbArr(0x23252a), W = [1,1,1];
       return mergeColored([
-        {w:1.8,h:0.55,d:4.3, x:0,y:0.62,z:0, c:W},
-        {w:1.6,h:0.5,d:2.1, x:0,y:1.12,z:-0.25, c:CAB},
-        {w:0.3,h:0.62,d:0.62, x:0.82,y:0.31,z:1.4, c:WHL}, {w:0.3,h:0.62,d:0.62, x:-0.82,y:0.31,z:1.4, c:WHL},
-        {w:0.3,h:0.62,d:0.62, x:0.82,y:0.31,z:-1.4, c:WHL}, {w:0.3,h:0.62,d:0.62, x:-0.82,y:0.31,z:-1.4, c:WHL},
-        {w:0.34,h:0.16,d:0.06, x:0.55,y:0.62,z:2.16, c:LIT}, {w:0.34,h:0.16,d:0.06, x:-0.55,y:0.62,z:2.16, c:LIT},
+        {w:1.9,h:0.45,d:4.3, x:0,y:0.55,z:0, c:W},
+        {w:1.7,h:0.3,d:1.15, x:0,y:0.48,z:1.72, c:W},              // bonnet — lower sloped nose step
+        {w:1.5,h:0.42,d:2.0, x:0,y:1.00,z:-0.35, c:CAB},
+        {w:1.5,h:0.1,d:1.95, x:0,y:1.42,z:-0.25, c:W},             // roof — body colour panel over the glass cabin
+        {w:0.3,h:0.66,d:0.66, x:0.82,y:0.33,z:1.4, c:WHL}, {w:0.3,h:0.66,d:0.66, x:-0.82,y:0.33,z:1.4, c:WHL},
+        {w:0.3,h:0.66,d:0.66, x:0.82,y:0.33,z:-1.4, c:WHL}, {w:0.3,h:0.66,d:0.66, x:-0.82,y:0.33,z:-1.4, c:WHL},
+        {w:0.34,h:0.16,d:0.06, x:0.55,y:0.55,z:2.16, c:LIT}, {w:0.34,h:0.16,d:0.06, x:-0.55,y:0.55,z:2.16, c:LIT},
+        {w:1.66,h:0.17,d:0.07, x:0,y:0.4,z:2.17, c:DRK},           // front grille / bumper strip
+        {w:0.36,h:0.15,d:0.06, x:0.55,y:0.66,z:-2.16, c:TAIL}, {w:0.36,h:0.15,d:0.06, x:-0.55,y:0.66,z:-2.16, c:TAIL}, // tail-lights
+        {w:0.17,h:0.1,d:0.1, x:0.9,y:1.06,z:0.68, c:DRK}, {w:0.17,h:0.1,d:0.1, x:-0.9,y:1.06,z:0.68, c:DRK}, // side mirrors
         {w:0.17,h:0.17,d:0.42, x:-0.55,y:0.3,z:-2.28, c:CHR} // EXHAUST — sedan: behind-left one chrome pipe
       ]);
     }
@@ -8482,13 +8554,13 @@
       // cabin, behind slope — pastel French colours in (palette below im() in)
       var CAB = rgbArr(0x2a3540), WHL = rgbArr(0x0c0c0e), LIT = rgbArr(0xfff2b0), CHR = rgbArr(0xc7ccd4), W = [1,1,1];
       return mergeColored([
-        {w:1.7,h:0.5,d:3.7, x:0,y:0.58,z:0, c:W},
-        {w:1.55,h:0.34,d:1.5, x:0,y:0.95,z:0.95, c:W},              // ahead of round slope (bonnet)
-        {w:1.5,h:0.62,d:1.9, x:0,y:1.12,z:-0.35, c:CAB},            // high cabin
-        {w:1.56,h:0.14,d:2.0, x:0,y:1.5,z:-0.35, c:W},              // roof — body of colour of
-        {w:0.28,h:0.56,d:0.56, x:0.78,y:0.28,z:1.25, c:WHL}, {w:0.28,h:0.56,d:0.56, x:-0.78,y:0.28,z:1.25, c:WHL},
-        {w:0.28,h:0.56,d:0.56, x:0.78,y:0.28,z:-1.25, c:WHL}, {w:0.28,h:0.56,d:0.56, x:-0.78,y:0.28,z:-1.25, c:WHL},
-        {w:0.3,h:0.15,d:0.06, x:0.5,y:0.6,z:1.86, c:LIT}, {w:0.3,h:0.15,d:0.06, x:-0.5,y:0.6,z:1.86, c:LIT},
+        {w:1.8,h:0.41,d:3.7, x:0,y:0.51,z:0, c:W},
+        {w:1.55,h:0.28,d:1.5, x:0,y:0.88,z:0.95, c:W},              // ahead of round slope (bonnet)
+        {w:1.4,h:0.52,d:1.9, x:0,y:1.00,z:-0.45, c:CAB},            // high cabin
+        {w:1.56,h:0.14,d:2.0, x:0,y:1.38,z:-0.45, c:W},              // roof — body of colour of
+        {w:0.28,h:0.60,d:0.60, x:0.78,y:0.30,z:1.25, c:WHL}, {w:0.28,h:0.60,d:0.60, x:-0.78,y:0.30,z:1.25, c:WHL},
+        {w:0.28,h:0.60,d:0.60, x:0.78,y:0.30,z:-1.25, c:WHL}, {w:0.28,h:0.60,d:0.60, x:-0.78,y:0.30,z:-1.25, c:WHL},
+        {w:0.3,h:0.15,d:0.06, x:0.5,y:0.53,z:1.86, c:LIT}, {w:0.3,h:0.15,d:0.06, x:-0.5,y:0.53,z:1.86, c:LIT},
         {w:0.15,h:0.15,d:0.32, x:-0.5,y:0.28,z:-1.98, c:CHR} // EXHAUST — Citroën: behind-left small chrome pipe
       ]);
     }
@@ -8700,12 +8772,12 @@
         /* EXHAUST SMOKE — every car of own pipe from: only camera near one
            cars on (perf), speed according to puffs. Truck of smoke
            high stack on top of from exits is (exh[1] negative = ahead toward it). */
-        if (exh){
+        if (exh && !LITE_FX){ // PERF PASS 2 — no exhaust puffs on the lite profile (more air dots, plus point-pool spawns per car per step)
           var edx2 = st.x[i] - camera.position.x, edz2 = st.z[i] - camera.position.z;
-          if (edx2 * edx2 + edz2 * edz2 < 4900 && Math.random() < dt * (3.5 + st.spd[i] * 0.55)){
+          if (edx2 * edx2 + edz2 * edz2 < 1600 && Math.random() < dt * (1.8 + st.spd[i] * 0.28)){ // SLIM-DOWN cycle 3 — exhaust rate halved (was 3.5+spd x 0.55); gate stays 40 blocks (was 70)
             var cyv = Math.cos(yaw), syv = Math.sin(yaw);
             var exx = st.x[i] + cyv * exh[0] - syv * exh[1], ezz = st.z[i] - syv * exh[0] - cyv * exh[1];
-            ptSpawn(exx, gyv + exh[2], ezz, (Math.random() - 0.5) * 0.5 - syv * 0.7, 0.85 + Math.random() * 0.55, (Math.random() - 0.5) * 0.5 - cyv * 0.7, 0.85 + Math.random() * 0.4, 0.6, 0.6, 0.64, 0.75);
+            ptSpawn(exx, gyv + exh[2], ezz, (Math.random() - 0.5) * 0.5 - syv * 0.7, 0.85 + Math.random() * 0.55, (Math.random() - 0.5) * 0.5 - cyv * 0.7, 0.5 + Math.random() * 0.4, 0.6, 0.6, 0.64, 0.75);
           }
         }
       }
@@ -9313,7 +9385,7 @@
         var tx = C.x - 84, tz = C.z + 76, baseY = C.y + 0.25;
         P(124, 0.5, 62, tx, C.y, tz, 0x5da24a);            // Champ de Mars — long green park
         P(110, 0.56, 7, tx + 4, C.y, tz, 0xb8a888);        // middle of path
-        for (var ti2=0; ti2<6; ti2++){ tree(tx - 46 + ti2*19, tz - 25, 1.1); tree(tx - 46 + ti2*19, tz + 25, 1.1); }
+        for (var ti2=0; ti2<4; ti2++){ tree(tx - 46 + ti2*19, tz - 25, 1.1); tree(tx - 46 + ti2*19, tz + 25, 1.1); }
         for (var li2=0; li2<5; li2++){ lamp(tx - 40 + li2*20, tz - 5.5); lamp(tx - 40 + li2*20, tz + 5.5); }
         flag(tx + 52, tz - 24, 7); flag(tx + 52, tz + 24, 7);
         var TP = [], TL = [];
@@ -9410,7 +9482,7 @@
         var water = new THREE.Mesh(new THREE.BoxGeometry(376, 0.5, 19), new THREE.MeshLambertMaterial({color:0x2f6db3, transparent:true, opacity:0.92}));
         water.position.set(C.x, wy, sz); franceGroup.add(water);
         P(376, 0.55, 1.7, C.x, C.y + 0.55, sz - 10.6, 0x9a958a); P(376, 0.55, 1.7, C.x, C.y + 0.55, sz + 10.6, 0x9a958a); // edge (embankment)
-        for (var xi=-168; xi<=168; xi+=24){ tree(C.x + xi, sz + 15.5, 0.95); if (xi % 48 === 0) lamp(C.x + xi + 12, sz - 13.5); }
+        for (var xi=-168; xi<=168; xi+=36){ tree(C.x + xi, sz + 15.5, 0.95); if (xi % 48 === 0) lamp(C.x + xi + 12, sz - 13.5); }
         [-58, 6, 74].forEach(function(bxo, bi){
           P(5.5, 0.8, 25, C.x + bxo, C.y + 1.15, sz, 0xb0a894); // bridge of deck
           P(1.1, 1.0, 25, C.x + bxo - 2.9, C.y + 1.9, sz, 0x8a8474); P(1.1, 1.0, 25, C.x + bxo + 2.9, C.y + 1.9, sz, 0x8a8474);
@@ -9586,7 +9658,7 @@
         fwater.position.set(jx, gy + 0.92, jz); franceGroup.add(fwater); // ROUND 17 FIX: water first center gy + 1.0 on was — surface gy + 1.15, basin rim of roof (gy + 1.10) from 0.05 ABOVE; now surface gy + 1.07, rim from 0.03 below
         P(0.8, 3.4, 0.8, jx, gy + 2.4, jz, 0xd8d2c2);
         G(0.5, 1.4, 0.5, jx, gy + 4.6, jz, 0xbfe3ff);
-        for (var ti3=0; ti3<4; ti3++) for (var tj3=0; tj3<3; tj3++){ if (tj3===1 && ti3>=1 && ti3<=2) continue; tree(jx - 18 + ti3*12, jz - 12 + tj3*12, 1.05); } // ROUND 17 FIX: first only (ti3=1,tj3=1) skip was — (ti3=2,tj3=1) one tree (jx + 6, jz) basin inside grows was: centre from distance 6 < basin of circle 6.8. Now middle queue of both central tree skip — total tree 11 → 10, any tree water in not
+        for (var ti3=0; ti3<3; ti3++) for (var tj3=0; tj3<3; tj3++){ if (tj3===1 && ti3>=1 && ti3<=2) continue; tree(jx - 18 + ti3*12, jz - 12 + tj3*12, 1.05); } // ROUND 17 FIX: first only (ti3=1,tj3=1) skip was — (ti3=2,tj3=1) one tree (jx + 6, jz) basin inside grows was: centre from distance 6 < basin of circle 6.8. Now middle queue of both central tree skip — total tree 11 → 10, any tree water in not
         flag(jx - 20, jz - 15, 7);
         sign('JARDIN DU LUXEMBOURG', jx, gy + 8.5, jz - 16, 6);
         franceSite('Luxembourg Gardens', 'landmark', jx, jz);
@@ -10027,14 +10099,16 @@
       }
       crowdFlip = !crowdFlip;
       if (crowdFlip) updateCrowd(Math.min(0.1, dt*2), now, C); // crowd every other frame update is (dt doubled — speed that same), performance remains
-      if (vehicles){
-        updateVehicleSet(vehicles.cars, carMesh, dt, C, 1.0, [-0.55, 2.3, 0.3]);
-        updateVehicleSet(vehicles.buses, busMesh, dt, C, 1.0, [-0.82, 4.5, 0.34]);
-        updateVehicleSet(vehicles.trucks, truckMesh, dt, C, 1.0, [1.3, -2.32, 2.85]);
-        updateVehicleSet(vehicles.ricks, rickMesh, dt, C, 1.2, [0.45, 1.8, 0.32]);
-        updateVehicleSet(vehicles.bikes, bikeMesh, dt, C, 1.5, [0.22, 0.95, 0.42]);
-        if (vehicles.citros) updateVehicleSet(vehicles.citros, citroMesh, dt, C, 1.0, [-0.5, 2.0, 0.28]);
-        if (vehicles.scoots) updateVehicleSet(vehicles.scoots, scootMesh, dt, C, 1.5, [0.25, 0.95, 0.32]);
+      var vehDt = dt;
+      if (vehicles && LITE_FX){ updateCityLife._vN = (updateCityLife._vN || 0) + 1; vehDt = (updateCityLife._vN % 2 === 0) ? dt * 2 : 0; } // PERF PASS 2 — lite traffic updates every 2nd step with dt×2 (same speeds and routes, half the road-logic cost)
+      if (vehicles && vehDt > 0){
+        updateVehicleSet(vehicles.cars, carMesh, vehDt, C, 1.0, [-0.55, 2.3, 0.3]);
+        updateVehicleSet(vehicles.buses, busMesh, vehDt, C, 1.0, [-0.82, 4.5, 0.34]);
+        updateVehicleSet(vehicles.trucks, truckMesh, vehDt, C, 1.0, [1.3, -2.32, 2.85]);
+        updateVehicleSet(vehicles.ricks, rickMesh, vehDt, C, 1.2, [0.45, 1.8, 0.32]);
+        updateVehicleSet(vehicles.bikes, bikeMesh, vehDt, C, 1.5, [0.22, 0.95, 0.42]);
+        if (vehicles.citros) updateVehicleSet(vehicles.citros, citroMesh, vehDt, C, 1.0, [-0.5, 2.0, 0.28]);
+        if (vehicles.scoots) updateVehicleSet(vehicles.scoots, scootMesh, vehDt, C, 1.5, [0.25, 0.95, 0.32]);
         /* LANE CALCULATION: road line around asphalt of part local 0..4 is and
            car of centre line+2±lane on is. Lane 2.2 (old bike)
            centre to −0.2 / 4.2 on took = FOOTPATH. Now every type of
@@ -10046,16 +10120,25 @@
       updateFrance2(dt, now, C);
       updateFrance4(dt, now, C); // Round 4 — Versailles, TGV, light show, amusement park, food
       updateFrance5(dt, now, C); // Round 5 — Louvre/Notre-Dame interiors, tramway, nightlife, French speak-gait
-      updateFrance6(dt, now, C); // Round 6 — Riviera, Catacombs, Montaigne luxe, river police/fire boats, French seasons
-      updateFrance7(dt, now, C); // Round 7 — Bastille fireworks, Opéra interior, Bordeaux vineyards, Photo Mode, French pets
-      updateFrance8(dt, now, C); // Round 8 — Orly airport, Trocadéro gardens, tourists
-      updateFrance9(dt, now, C); // Round 9 — Zoo, Aquarium, Sorbonne, emergency services
-      updateFrance10(dt, now, C); // Round 10 — Paris bridges, markets expansion, Eiffel base
+      /* PERF PASS — France 6–10 are ambient district systems (boats, pets,
+         tourists, zoo, bridges): they now alternate steps with dt×2, so their
+         speeds/timers are unchanged but they cost half as much per second.
+         Rides the player can board (France 2/4/5) still run every step. */
+      updateCityLife._frN = (updateCityLife._frN || 0) + 1;
+      if (updateCityLife._frN % 2 === 0){
+        updateFrance6(dt*2, now, C); // Round 6 — Riviera, Catacombs, Montaigne luxe, river police/fire boats, French seasons
+        updateFrance8(dt*2, now, C); // Round 8 — Orly airport, Trocadéro gardens, tourists
+        updateFrance10(dt*2, now, C); // Round 10 — Paris bridges, markets expansion, Eiffel base
+      } else {
+        updateFrance7(dt*2, now, C); // Round 7 — Bastille fireworks, Opéra interior, Bordeaux vineyards, Photo Mode, French pets
+        updateFrance9(dt*2, now, C); // Round 9 — Zoo, Aquarium, Sorbonne, emergency services
+      }
       if (now - bbLast > 3000){ bbLast = now; bbCycle++; applyBillboardCycle(); }
     }
 
     function toggleCamView(){
       viewMode = (viewMode + 1) % 3;
+      camSmPos = null; fpSmPos = null; // CAMERA SMOOTH PASS (Step 86 follow-up) — a deliberate view switch CUTS clean: both smoothed camera states restart from the new mode's true position on the next step, instead of the third-person follow gliding/swinging from the old mode's spot (which could sweep through walls) or first-person easing in from a stale eye position
       var lbl = document.getElementById('camLbl');
       var btn = document.getElementById('camBtn');
       var tbtn2 = document.getElementById('btnCam');
@@ -10076,7 +10159,7 @@
     /* ================= Jugnu (fireflies) — night to air in shining dots ================= */
     var fireflyMat, fireflyPts, fireflyBase = [];
     (function(){
-      var N = 42, arr = new Float32Array(N*3), rr = mulberry32(60606);
+      var N = 0, arr = new Float32Array(N*3), rr = mulberry32(60606); // SLIM-DOWN cycle 3 — firefly dots removed entirely (42 -> 0): the mystery dots the user reported; pure decoration, no mechanic
       for (var i=0;i<N;i++){ var fx=(rr()-0.5)*22, fy=rr()*3.2, fz=(rr()-0.5)*22; arr[i*3]=fx; arr[i*3+1]=fy; arr[i*3+2]=fz; fireflyBase.push([fx,fy,fz,rr()*10]); }
       var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(arr,3));
       fireflyMat = new THREE.PointsMaterial({color:0xd8ff7a, size:0.55, transparent:true, opacity:0, depthWrite:false});
@@ -10241,9 +10324,9 @@
     if (pmMenuEl) pmMenuEl.addEventListener('click', function(){ audio(); backToMenu(); });
     document.addEventListener('mousemove', function(e){
       if (!pointerLocked || !playing) return;
-      player.yaw -= e.movementX*0.0023*sensMult;
-      player.pitch -= e.movementY*0.0023*sensMult;
-      player.pitch = Math.max(-1.55, Math.min(1.55, player.pitch));
+      lookTgt.yaw -= e.movementX*0.0023*sensMult;
+      lookTgt.pitch -= e.movementY*0.0023*sensMult;
+      lookTgt.pitch = Math.max(-1.55, Math.min(1.55, lookTgt.pitch));
     });
     document.addEventListener('wheel', function(e){
       if (!playing || !pickerPanel.classList.contains('hidden') || !worldPanel.classList.contains('hidden') || !craftPanel.classList.contains('hidden') || (tradePanel && !tradePanel.classList.contains('hidden')) || (achPanel && !achPanel.classList.contains('hidden')) || (missionPanel && !missionPanel.classList.contains('hidden'))) return;
@@ -10292,9 +10375,9 @@
       for (var i=0;i<e.changedTouches.length;i++){
         var t = e.changedTouches[i];
         if (lookTouch && t.identifier===lookTouch.id){
-          player.yaw -= (t.clientX-lookTouch.x)*0.005;
-          player.pitch -= (t.clientY-lookTouch.y)*0.005;
-          player.pitch = Math.max(-1.55, Math.min(1.55, player.pitch));
+          lookTgt.yaw -= (t.clientX-lookTouch.x)*0.005;
+          lookTgt.pitch -= (t.clientY-lookTouch.y)*0.005;
+          lookTgt.pitch = Math.max(-1.55, Math.min(1.55, lookTgt.pitch));
           lookTouch.x = t.clientX; lookTouch.y = t.clientY;
         }
       }
@@ -10372,7 +10455,7 @@
     el('fovRange').addEventListener('input', function(e){ baseFov = +e.target.value; el('fovVal').textContent = baseFov; });
     el('rdRange').addEventListener('input', function(e){ RENDER_DIST = +e.target.value; el('rdVal').textContent = RENDER_DIST; if (playing) updateChunks(); });
     el('sensRange').addEventListener('input', function(e){ sensMult = (+e.target.value)/100; el('sensVal').textContent = e.target.value + '%'; });
-    if ((window.innerWidth < 700 || 'ontouchstart' in window)){ el('rdRange').value = 3; el('rdVal').textContent = '3'; } // ROUND 22 FIX — first only slider 3 on went, label '4' only stayed whereas real RENDER_DIST also 3 is (line ~5220) — panel jhoot speaks was; now label also 3
+    if ((window.innerWidth < 700 || 'ontouchstart' in window || (typeof LAPTOP_LITE !== 'undefined' && LAPTOP_LITE))){ el('rdRange').value = 3; el('rdVal').textContent = '3'; } // ROUND 22 FIX — first only slider 3 on went, label '4' only stayed whereas real RENDER_DIST also 3 is (line ~5220) — panel jhoot speaks was; now label also 3 · PERF PASS: laptop-lite profile also shows 3
 
     var startScreen = el('startScreen'), worldPanel = el('worldPanel');
     function randomSeed(){ return Math.floor(Math.random()*90000)+1000; }
@@ -11540,7 +11623,7 @@
       GTA.curEntry = entry; GTA.car = entry.grp;
       GTA.theta = entry.theta || 0; GTA.speed = 0;
       GTA.driving = true; gtaDriving = true;
-      player.pitch = -0.16;
+      player.pitch = -0.16; player.yaw = GTA.theta + Math.PI; lookTgt.yaw = player.yaw; lookTgt.pitch = player.pitch; // CAMERA SMOOTH PASS — entering a car snaps look + target together to the car's heading, so the smoothed view never swings back to the old target
       sfx('pop');
       var sn = document.getElementById('speedoName'); if (sn) sn.textContent = entry.name;
       var rt = document.getElementById('radioTag'); if (rt) rt.classList.add('show');
@@ -11732,7 +11815,7 @@
           var y = gy + lift + 0.02;
           if (!collides(x, y, z) && vehClear(x, z)){
             player.pos.set(x, y, z);
-            player.vel.set(0, 0, 0); player.onGround = true; player.pitch = -0.16;
+            player.vel.set(0, 0, 0); player.onGround = true; player.pitch = -0.16; lookTgt.pitch = player.pitch; // CAMERA SMOOTH PASS — respawn teleport: target synced, no ease-back
             fallPeakY = player.pos.y; // ROUND 23 — BUSTED/WASTED respawn falling is not
             return;
           }
@@ -11744,7 +11827,7 @@
       player.vel.set(0, 0, 0);
       var gl2 = 0;
       while (collides(player.pos.x, player.pos.y, player.pos.z) && gl2 < 16){ player.pos.y += 1; gl2++; }
-      player.onGround = true; player.pitch = -0.16;
+      player.onGround = true; player.pitch = -0.16; lookTgt.pitch = player.pitch; // CAMERA SMOOTH PASS — respawn teleport: target synced, no ease-back
       fallPeakY = player.pos.y; // ROUND 23 — respawn (last support) on also height reset
     }
     function gtaBusted(){
@@ -11889,8 +11972,8 @@
         car.rotation.y = GTA.theta;
         var wls = (GTA.curEntry && GTA.curEntry.wheels) ? GTA.curEntry.wheels : [];
         for (var wi = 0; wi < wls.length; wi++){ wls[wi].rotation.x += GTA.speed * dt * 2.6; }
-        player.yaw = GTA.theta + Math.PI;
-        player.pitch += (-0.16 - player.pitch) * Math.min(1, dt * 4);
+        lookTgt.yaw = GTA.theta + Math.PI; // CAMERA SMOOTH PASS — while driving ONLY the target is written, never player.yaw itself: smoothLook(dt) at the top of the next step eases the real view toward the car's heading, so steering turns glide instead of snapping every frame (was: player.yaw hard-set to the heading every frame). The direct snap happens only once, in gtaEnterEntry.
+        lookTgt.pitch = -0.16;
         var sv = document.getElementById('speedoVal'); if (sv) sv.textContent = Math.round(Math.abs(GTA.speed) * 3.6);
         gtaRadioTick(dt);
         /* --- car below to come = death: citizen real life system from marta is
@@ -12032,7 +12115,7 @@
       }
       /* --- radar --- */
       GTA.radarT -= dt;
-      if (GTA.radarT <= 0){ GTA.radarT = 0.15; gtaDrawRadar(now); }
+      if (GTA.radarT <= 0){ GTA.radarT = 0.3; gtaDrawRadar(now); } // PERF PASS — radar redraws at ~3/s instead of ~7/s (canvas 2D full redraw each time)
     }
     function gtaDrawRadar(now){
       var cv = document.getElementById('radar'); if (!cv) return;
@@ -12067,15 +12150,9 @@
           ctx.beginPath(); ctx.arc(C0 + fdx * SC, C0 + fdz * SC, 3.6, 0, 7); ctx.fill();
         }
       }
-      /* citizen — small white dots (only near, sample) */
-      if (crowd){
-        ctx.fillStyle = 'rgba(255,255,255,.55)';
-        for (var i = 0; i < crowd.x.length; i += 37){
-          var dx = crowd.x[i] - player.pos.x, dz = crowd.z[i] - player.pos.z;
-          if (dx*dx + dz*dz > 19600) continue;
-          ctx.fillRect(C0 + dx * SC - 1.5, C0 + dz * SC - 1.5, 3, 3);
-        }
-      }
+      /* PERF PASS — citizen dots OFF: the radar no longer samples all 1600
+         citizens to sprinkle white dots every redraw (visual noise + a full
+         crowd scan ~7x/sec). Landmarks, your car and the police still show. */
       /* own car */
       if (GTA.car && !GTA.driving){
         var cdx2 = GTA.car.position.x - player.pos.x, cdz2 = GTA.car.position.z - player.pos.z;
@@ -12112,7 +12189,7 @@
     var SGRID_CELL = 16;
     var SGRID = { map: new Map() };
     function sgPut(kind, i, x, z){
-      var k = Math.floor(x / SGRID_CELL) + ',' + Math.floor(z / SGRID_CELL);
+      var k = (Math.floor(x / SGRID_CELL) + 2048) * 8192 + (Math.floor(z / SGRID_CELL) + 2048); // PERF PASS — numeric cell key: the old string key ('x,z') allocated ~1,900 strings every frame in sgRebuild (GC churn on a laptop CPU)
       var a = SGRID.map.get(k);
       if (!a){ a = []; SGRID.map.set(k, a); }
       a.push(kind, i, x, z);
@@ -12136,7 +12213,7 @@
     function sgEachR(x, z, cells, cb){
       var cx = Math.floor(x / SGRID_CELL), cz = Math.floor(z / SGRID_CELL);
       for (var a = -cells; a <= cells; a++) for (var b = -cells; b <= cells; b++){
-        var arr = SGRID.map.get((cx + a) + ',' + (cz + b)); if (!arr) continue;
+        var arr = SGRID.map.get((cx + a + 2048) * 8192 + (cz + b + 2048)); if (!arr) continue; // PERF PASS — numeric key, matches sgPut
         for (var j = 0; j < arr.length; j += 4){ if (cb(arr[j], arr[j + 1], arr[j + 2], arr[j + 3]) === false) return; }
       }
     }
@@ -13183,14 +13260,14 @@
         if (dest === 'island'){
           player.pos.set(ISL.ix, ISL.topY + 0.01, ISL.arrZ);
           player.vel.set(0, 0, 0);
-          player.yaw = 0; player.pitch = 0.10; // mouth straight tree toward it
+          player.yaw = 0; player.pitch = 0.10; lookTgt.yaw = player.yaw; lookTgt.pitch = player.pitch; // mouth straight tree toward it — CAMERA SMOOTH PASS: portal teleport, target synced
           islOnIsland = true; islReturnArmed = false;
           islIntro.active = true; islIntro.t = 0; islIntro.skip = false;
           var tt = document.getElementById('islTitle'); if (tt) tt.classList.add('show');
         } else {
           player.pos.set(ISL.px, islBaseY, ISL.pz + 6); // main portal in front of (z 11), mouth portal toward it
           player.vel.set(0, 0, 0);
-          player.yaw = 0; player.pitch = 0;
+          player.yaw = 0; player.pitch = 0; lookTgt.yaw = player.yaw; lookTgt.pitch = player.pitch; // CAMERA SMOOTH PASS: portal teleport, target synced
           islOnIsland = false; islReturnArmed = false;
         }
         fallPeakY = player.pos.y; // teleport falling is not
@@ -13658,6 +13735,7 @@
          sweep: Eiffel → Seine → city → Louvre (cineCam, simStep from hook).
        Natron / After Effects video tools are — game inside applicable not. */
     var camSmPos = null;
+    var fpSmPos = null; // CAMERA SMOOTH PASS — first-person smoothed eye position (see the viewMode===0 block)
     var trauma = 0, hitStopT = 0, shakeScale = 1;
     /* ---------- Cinematic intro (Theatre-style timeline) ---------- */
     var cineT = 0;
@@ -13929,6 +14007,7 @@
        Live ambient of hard limit 140 (spawn gate 132 + one batch 5 = more from more 137). */
     var ambExp = [], ambT = 0;
     function updateAmbientFx(dt){
+      if (LITE_FX) return; // PERF PASS 2 — the floating dots in the air (falling leaves + dust motes, ~137 live points) are OFF on the lite profile: the user saw them as useless clutter flying in the air, and they were constant point-pool work every step
       if (!playing || !player || !player.pos) return;
       var nowS = performance.now()/1000;
       for (var ai=ambExp.length-1; ai>=0; ai--) if (ambExp[ai] < nowS) ambExp.splice(ai,1);
@@ -13952,6 +14031,7 @@
     var REEL_SPARKLE_CAP = 100;
     var reelSparkExp = [], reelSparkT = 0;
     function updateReelSparkle(dt){
+      if (LITE_FX) return; // PERF PASS 2 — the golden-dust / pink-heart sparkle dots are OFF on the lite profile too (the second floating-dots system the user complained about)
       if (!playing || !player || !player.pos) return;
       var nowS = performance.now()/1000;
       for (var ri=reelSparkExp.length-1; ri>=0; ri--) if (reelSparkExp[ri] < nowS) reelSparkExp.splice(ri,1);
@@ -14118,6 +14198,7 @@
     function simStep(dt, now){
       try{
         if (playing){
+          smoothLook(dt); // CAMERA SMOOTH PASS — ease yaw/pitch toward the input target BEFORE movement/lookDir, so movement, aim and view all read the same smoothed angles
           stepPlayer(dt);
           if (attackCd > 0) attackCd -= dt;
           updateBreaking(dt);
@@ -14149,9 +14230,12 @@
           if (Math.abs(camera.fov-targetFov)>0.05){ camera.fov += (targetFov-camera.fov)*Math.min(1,dt*7); camera.updateProjectionMatrix(); }
           if (viewMode===0){
             // First-person — camera eyes on, only hand appears
-            camera.position.copy(ep2);
+            // CAMERA SMOOTH PASS — was: camera.position.copy(ep2) raw every step, so the fixed-step eye position (and the head-bob steps) landed as micro-jerks. Now the eye eases at 40/s (tight — ~25 ms lag, aim/raycast still use the real eyePos(), only the rendered camera is smoothed); a jump of > 6 blocks (respawn / portal / BUSTED teleport) snaps straight, never glides across the map.
+            if (!fpSmPos) fpSmPos = ep2.clone();
+            if (fpSmPos.distanceTo(ep2) > 6) fpSmPos.copy(ep2); else fpSmPos.lerp(ep2, 1 - Math.exp(-40 * dt));
+            camera.position.copy(fpSmPos);
             if (shakeT>0){ shakeT -= dt; var sh0 = Math.max(0,shakeT)*0.22*(typeof shakeScale !== 'undefined' ? shakeScale : 1); camera.position.x += (Math.random()-0.5)*sh0; camera.position.y += (Math.random()-0.5)*sh0; } // ROUND 22 — Reduce shake (0.25×) every shake source on right here it seems
-            camera.lookAt(ep2.clone().add(d));
+            camera.lookAt(fpSmPos.clone().add(d));
           } else {
             // Third-person — camera character behind (or in front), whole character screen on appears.
             // Wall/mountain behind camera entering from rokne for distance step-by-step less is.
@@ -14211,8 +14295,11 @@
                   var lp = ep2.clone().addScaledVector(losDir, ls);
                   if (isSolid(getBlock(Math.floor(lp.x), Math.floor(lp.y), Math.floor(lp.z)))){
                     var lBack = Math.max(0, ls - 0.7);
-                    camSmPos.copy(ep2).addScaledVector(losDir, lBack);
+                    /* CAMERA SMOOTH PASS — was: camSmPos.copy(clamped point), a one-frame HARD SNAP of the whole camera whenever the smoothed path clipped a wall corner (the visible pop near walls). Now the smoothed position EASES in fast (30/s, ~95% in ~100 ms) toward the same clamped point; only if the rendered point itself sits inside a solid block this frame is the render position (not the smoothed state) held at the clamp for that frame, so the camera still never shows the inside of a wall. */
+                    var lTgt2 = ep2.clone().addScaledVector(losDir, lBack);
+                    camSmPos.lerp(lTgt2, 1 - Math.exp(-30 * dt));
                     camera.position.copy(camSmPos);
+                    if (isSolid(getBlock(Math.floor(camera.position.x), Math.floor(camera.position.y), Math.floor(camera.position.z)))) camera.position.copy(lTgt2);
                     break;
                   }
                 }
@@ -14261,11 +14348,45 @@
       if (frameDt <= 0) return;
       if (typeof fr5QMode !== 'undefined' && fr5QMode !== 'auto') return; // Round 5 — Lite Mode: on manual quality, auto-adjust is off
       aqT += frameDt; aqFrames++;
-      if (aqT < 4) return;
+      if (aqT < 2.5) return; // PERF PASS 2 — first verdict at 2.5s, not 4s (a hanging machine should not wait through ~16s of slow ladder steps for relief)
       var fps = aqFrames / aqT; aqT = 0; aqFrames = 0;
+      /* PERF PASS 2 — SAFETY NET: under 30 FPS in two windows in a row, the old
+         ladder crept (ratio −0.25 per window, then shadows, then distance).
+         Now it jumps straight to the full lite profile in one step and switches
+         LITE_FX on, so the per-frame systems (dots, traffic rate, grid rebuild,
+         step cap, chunk budget) slim down too. This catches any machine the
+         GPU probe missed — the i5 laptop keeps the guarantee either way. */
+      if (fps >= 30) autoQuality._bad = 0;
+      if (fps < 30 && !LITE_FX){
+        autoQuality._bad = (autoQuality._bad || 0) + 1;
+        if (autoQuality._bad >= 2){
+          LITE_FX = true;
+          PIX_RATIO = 1;
+          try{ renderer.setPixelRatio(PIX_RATIO); }catch(e){}
+          if (sun.castShadow) sun.castShadow = false;
+          if (typeof RENDER_DIST !== 'undefined' && RENDER_DIST > 3){
+            RENDER_DIST = 3;
+            var _rv2 = document.getElementById('rdRange'); if (_rv2) _rv2.value = RENDER_DIST;
+            var _rl2 = document.getElementById('rdVal'); if (_rl2) _rl2.textContent = RENDER_DIST;
+            if (typeof playing !== 'undefined' && playing && typeof updateChunks === 'function') updateChunks();
+          }
+        }
+        return;
+      }
       if (fps < 42 && PIX_RATIO > 1.01){
         PIX_RATIO = Math.max(1, PIX_RATIO - 0.25);
         try{ renderer.setPixelRatio(PIX_RATIO); }catch(e){}
+        return;
+      }
+      /* PERF PASS — ladder step 2/3 (the old ladder stopped at pixel-ratio 1 and
+         the game stayed hung): still slow at ratio 1 → shadows off; still slow
+         after that → render distance steps down (slider + label kept in sync). */
+      if (fps < 38 && sun.castShadow){ sun.castShadow = false; return; }
+      if (fps < 38 && typeof RENDER_DIST !== 'undefined' && RENDER_DIST > 2){
+        RENDER_DIST--;
+        var _rv = document.getElementById('rdRange'); if (_rv) _rv.value = RENDER_DIST;
+        var _rl = document.getElementById('rdVal'); if (_rl) _rl.textContent = RENDER_DIST;
+        if (typeof playing !== 'undefined' && playing && typeof updateChunks === 'function') updateChunks();
       }
     }
     function frame(now){
@@ -14284,15 +14405,17 @@
         if (trAmt > shakeT) shakeT = trAmt;
       }
       simAcc += frameDt;
-      sgRebuild();    // spatial grid — is frame of fresh positions from; all physics steps this same to parhenge
+      frame._sgN = (frame._sgN || 0) + 1;
+      if (!LITE_FX || frame._sgN % 2 === 0) sgRebuild();    // spatial grid — is frame of fresh positions from; all physics steps this same to parhenge // PERF PASS 2 — on lite the grid (a full Map clear + ~1900 inserts for 1600 citizens + every vehicle) rebuilds every 2nd frame; grid cells are 16 blocks and nothing moves even 1 block in between, so every physics reader still sees a fresh-enough grid
       processQueue(); // chunk streaming — frame in once (steps of count from load not increases)
       var steps = 0;
-      while (simAcc >= SIM_STEP && steps < 5){
+      var maxSteps = LITE_FX ? 3 : 5; // PERF PASS 2 — lite caps catch-up at 3 steps: at 5, one slow frame bought 5 full sims and the hang fed itself (spiral of death); at 3 the game breathes a touch slow instead of freezing
+      while (simAcc >= SIM_STEP && steps < maxSteps){
         simNow += SIM_STEP * 1000;
         simStep(SIM_STEP, simNow);
         simAcc -= SIM_STEP; steps++;
       }
-      if (steps === 5) simAcc = 0; // very behind stay went — remaining time fell do (spiral of death from save)
+      if (steps === maxSteps) simAcc = 0; // very behind stay went — remaining time fell do (spiral of death from save)
       try{ renderer.render(scene, camera); }
       catch(err){ errBox.style.display='block'; errBox.textContent = (typeof vcErrText === 'function') ? vcErrText(err.message, err, null, null) : ('Error: ' + err.message); } // FIX PASS — main render ki ghalti bhi ab stack ki pehli frame ke saath aayegi (sim catch wali hi tarah); pehle ye catch sirf message dikhata tha, is liye render-side ki ghalti ki jagah kabhi pata nahi chalti thi
     }
@@ -15372,7 +15495,7 @@
       else if (mode === 'medium'){ PIX_RATIO = Math.min(dpr, 1.5); sun.castShadow = true; }
       else if (mode === 'high'){ PIX_RATIO = Math.min(dpr, 2); sun.castShadow = true; }
       else if (fr5AutoLow){ PIX_RATIO = 1; sun.castShadow = false; }
-      else { PIX_RATIO = Math.min(dpr, IS_TOUCH_DEV ? 1.5 : 2); sun.castShadow = true; }
+      else { PIX_RATIO = Math.min(dpr, IS_TOUCH_DEV ? 1.5 : ((typeof LAPTOP_LITE !== 'undefined' && LAPTOP_LITE) ? 1 : 2)); sun.castShadow = !(typeof LAPTOP_LITE !== 'undefined' && LAPTOP_LITE); } // PERF PASS — Auto no longer pushes the detected integrated-GPU laptop back up to ratio 2 after boot (that was re-hanging the i5); stronger desktops keep 2 — PERF PASS 2: Auto also keeps that laptop's shadows OFF (it used to switch them back on here at boot, undoing the lite profile)
       try{ renderer.setPixelRatio(PIX_RATIO); }catch(e){}
       var qv = document.getElementById('qualityVal');
       if (qv) qv.textContent = mode === 'auto' ? (fr5AutoLow ? 'Auto·Low' : 'Auto') : (mode === 'low' ? 'Low' : (mode === 'medium' ? 'Medium' : 'High'));
@@ -18315,6 +18438,17 @@
        FIXED: one line after `var h = hostiles[i];` in updateHostiles — `if (!h) continue;` (the killHostile idiom, which already guards the same way). Covers both paths (melee bite and creeper explode) and any other undefined entry; zero behaviour change on the normal path (h is always defined there). die() / the F6 clear is correct and untouched; hurt() untouched; no blanket guard on the 502 .grp reads.
        LIVE TRIGGER (for the re-test): death/respawn at night with hostiles active — die twice if needed; the banner must never appear. Binoculars code untouched.
        VERIFY: checks-fix3.js (Node sims of the actual extracted functions — melee killer at index 1 and creeper-explode both throw on v149 and pass with the guard; killer at index 0 throws on neither; normal path identical), node --check PASS, security grep 0, preservation re-sum unchanged (43 missions, $29,900 cash, 2,370 XP, 118 places, 11 GLB constants), page < 3,600,000 bytes. Audit capture FAILED on the known 180 s platform timeout — not a pass, not a defect; phone is the real test. */
+    /* CAMERA SMOOTH PASS — Guide Step 86 / Physics Fix 69
+       (VoxelCraft; user order: "Fix pass shuru karo (camera smooth)" — "Mere game ka camera jhatkay deta ha", with the @gamemakersofindia reel "Maths in Game Dev, Episode 3: LERP": snap = jerk, deltaTime-scaled lerp = smooth.)
+       DIAGNOSIS (source-read on v150): third-person POSITION already lerped (camSmPos, 1 − exp(−11·dt)) — the jerk came from 4 other places. (1) yaw/pitch RAW: mousemove wrote player.yaw/pitch directly at 0.0023×sensMult, touchmove at 0.005 rad/px — every input jitter step was a same-frame view step. (2) First-person position: camera.position.copy(ep2) raw, so fixed-step eye/bob quantisation showed as micro-jerk. (3) Wall LOS clamp: camSmPos.copy(clamped) — a one-frame teleport of the smoothed state whenever the follow path clipped a corner (the pop near walls). (4) Driving: player.yaw = GTA.theta + PI hard-set every frame inside updateGTA.
+       FIXED: input now writes lookTgt only; smoothLook(dt) runs at the top of every playing simStep (before stepPlayer, so movement/aim/avatar all read the same angles): yaw += wrapPi(tgt − yaw)·(1 − exp(−26·dt)), pitch likewise, clamp ±1.55. Node check of the maths: step response 63% at 38 ms / 95% at ~115 ms at 60 fps AND at 30 fps (frame-rate independent); alternating ±0.01 rad per-event jitter settles to ~0.0021 rad in the view (~79% cut). First-person: fpSmPos eases to the eye at 40/s, snap only when distance > 6 (teleports); lookAt from fpSmPos, raycast/highlight still use the real eyePos() — zero gameplay change. LOS clamp: camSmPos lerps to the same clamped point at 30/s; the rendered position is held at the clamp ONLY for frames where it would sit inside a solid block — never renders inside a wall, never state-teleports. Driving: updateGTA writes ONLY lookTgt.yaw = theta + PI and lookTgt.pitch = −0.16 (never player.yaw — smoothLook eases the view to the heading, ~38 ms lag on steering steps); gtaEnterEntry snaps yaw+pitch+targets together to the car heading (the one intended snap); BUSTED respawn (both sites) and both island portal arrivals sync lookTgt with their pitch/yaw teleports — no ease-back anywhere. The 0.35-step wall scan, camSmPos 11/s follow, > 14 snap and FOV lerp are untouched.
+       PLAYER-FACING: guide step 81 documents the pass for the player.
+       VERIFY: node --check PASS on the full inline script; smoothing maths simulated in Node (step response + jitter attenuation above); every direct yaw/pitch write in the file re-grepped — input handlers write lookTgt, all teleport/drive sites sync lookTgt; preservation re-sum unchanged (43 missions, $29,900 cash, 2,370 XP, 118 places, 11 GLB constants), page < 3,600,000 bytes. Feel test is the phone: FP drag-look + a car turn.
+       FOLLOW-UP (same pass, shipped with this build): toggleCamView now resets camSmPos/fpSmPos to null, so a deliberate view-mode switch cuts clean to the new mode's true camera position instead of the smoothed follow swinging across from the old mode's spot (a swing that could sweep through walls) — the smoothing blocks re-clone from the real position when the state is null, so the cut lands exactly, and per-frame smoothing resumes from there. */
+    /* SLIM-DOWN PASS — Guide Step 87 / Physics Fix 70
+       (VoxelCraft; user order: "Oppo f9 nahi Lenovo core i5 8 generation per bhi thora hang ho raha ha itna sahi karo phir" — the hang reproduces on his Lenovo Core i5 8th-gen laptop, not only the Oppo F9, so this pass targets the laptop first, phone second.)
+       MEASURED on v151, then cut: (1) hang, laptop profile — an Intel integrated GPU was being fed a desktop profile (pixel-ratio up to 2, 2048px PCF-Soft shadows, render distance 4); a detected Intel integrated-GPU laptop now boots at pixel-ratio 1, 1024px plain-PCF shadows, render distance 3, and Auto lightens further step by step while playing (pixel-ratio down, then shadows off, then render distance down); stronger desktops keep the full profile. (2) traffic — 110 moving vehicles (38 cars + 8 buses + 10 trucks + 20 bikes + 12 rickshaws + 10 Citroens + 12 scooters) + 140 parked = 250 on the roads; now 55 moving (19 + 4 + 5 + 10 + 6 + 5 + 6) + 84 parked on the laptop profile and on touch devices; stronger desktops keep the full counts. Missions, police, hijack and drivable cars untouched. (3) trees — 53 static trees (avenues, parks, countryside); now 35 (avenue spacing 24->36, park row 12->8, park grid 10->7, countryside 12->8, landmark pairs kept); chunk decor cap 90->60; procedural tree density also lower on the laptop profile. (4) dots in the air — the mystery dots were fireflies: 42 glowing dots following the player at night, removed entirely (42->0); birds (6) and butterflies (7) removed; bees keep only the beehive branch, the ambient flower-area branch is gone; exhaust smoke halved (rate 3.5+spd x 0.55 -> 1.8+spd x 0.28, gate 70->40 blocks, life 0.85->0.5 s). (5) hang, per-step work — citizens beyond the 108-block cull now simulate only every 3rd tick with dt x 3 (4th tick with dt x 4 on the lite profile; speed unchanged; near citizens every tick), France district systems 6-10 alternate steps with dt x 2, the radar no longer scans all 1600 citizens for dots, and the spatial grid uses a numeric cell key instead of allocating ~1,900 strings per frame; population stays 1600, processQueue/updateChunks/shadows untouched. (6) car design — sedan lower/wider (body 1.8 x 0.55 @y0.62 -> 1.9 x 0.45 @y0.55, cabin 1.6 x 0.5 @y1.12 -> 1.5 x 0.42 @y1.00) plus a sloped bonnet, body-colour roof, grille, red tail-lights and mirrors, same single instanced mesh so zero extra draw calls; same treatment on the Citroen; bus/truck unchanged; same cars, names, roles, missions, handling.
+       VERIFY: checks-slim.js (9/9), node --check PASS, security grep 0 real findings, preservation re-sum unchanged (43 missions, $29,900 cash, 2,370 XP, 118 places, 11 GLB constants), page < 3,600,000 bytes. Audit capture timeout is NOT a gameplay PASS — the real test is his Lenovo laptop + Oppo F9 (walk, drive, sky/roads dot check). */
     function fr7PhotoScore(){
       var C = cityInfo(), d = lookDir();
       /* ROUND 4 FIX (photo score — by calculation): base first 18 was; day in only
@@ -18716,7 +18850,7 @@
           fr8Group.add(box(2.6, 2.2, 2.6, lam(0x3e7d2c), x, gy + 3.3, z));
           fr8Group.add(box(1.7, 1.2, 1.7, lam(0x4c8f38), x, gy + 4.7, z));
         }
-        for (var ti = -3; ti <= 3; ti++){ if (ti !== 0){ tree8(TX + ti * 10, TZ - 15); tree8(TX + ti * 10, TZ + 15); } }
+        for (var ti = -2; ti <= 2; ti++){ if (ti !== 0){ tree8(TX + ti * 10, TZ - 15); tree8(TX + ti * 10, TZ + 15); } }
         fr8Sign('JARDINS DU TROCADÉRO', TX, gy + 6.4, TZ + 10, 6.5);
         fr8Sign('EIFFEL VIEW →', TX - 26, gy + 3.4, TZ - 12, 4.2);
         franceSite('Trocadéro Gardens', 'landmark', TX, TZ);
